@@ -878,7 +878,7 @@
           📥 นำเข้าคำถาม (JSON)
           <input type="file" id="importJsonInput" accept=".json,application/json" class="hidden" />
         </label>
-        <button type="button" id="resetQuizBankBtn" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs sm:text-sm font-bold transition ml-auto">🔄 คืนค่าเริ่มต้น 10 ข้อ</button>
+        <button type="button" id="resetQuizBankBtn" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs sm:text-sm font-bold transition ml-auto">🔄 คืนค่าเริ่มต้น 13 ข้อ</button>
       </div>
 
       <div class="p-4 rounded-2xl bg-[#fffaf3] border border-[#e6ccb2] mb-5">
@@ -1060,7 +1060,7 @@
     (function() {
       "use strict";
 
-      const QUIZ_STORAGE_KEY = "khunchaeng_quiz_bank_deluxe_v2";
+      const QUIZ_STORAGE_KEY = "khunchaeng_quiz_bank_deluxe_v3";
       const DEFAULT_QUIZ_BANK = [
         {
           q: "ชื่อเดิมของขุนแผนคืออะไร",
@@ -1141,6 +1141,39 @@
           options: ["ก. รอบคอบ สุขุม และเคารพกฎหมายบ้านเมืองอย่างเคร่งครัด", "ข. ขี้ขลาดตาขาว ไม่กล้าเผชิญหน้ากับความจริง", "ค. กตัญญูต่อพ่อแม่ แต่ใจร้อนและใช้อำนาจหน้าที่ในทางที่ผิด", "ง. เห็นแก่ตัว ไม่สนใจความรู้สึกของมารดา"],
           answer: 2,
           fact: "ด้านความกตัญญู: พระไวยมีความรักและเป็นห่วงมารดา (นางวันทอง) มาก ต้องการให้พ่อแม่ได้กลับมาอยู่พร้อมหน้ากันอย่างมีความสุข • ด้านความใจร้อนและใช้อำนาจในทางที่ผิด: แทนที่จะหาทางเจรจาหรือพึ่งพากระบวนการที่ถูกต้อง พระไวยกลับใช้อำนาจยศถาบรรดาศักดิ์ของตนเอง พาพรรคพวกบุกไปลักพาตัวนางวันทองมาจากเรือนขุนช้างยามวิกาลโดยพลการ การกระทำที่ขาดความรอบคอบนี้จึงเป็นชนวนเหตุให้ขุนช้างไปถวายฎีกาและนำไปสู่โศกนาฏกรรมในที่สุด"
+        },
+        {
+          q: "ข้อใดคือสาเหตุสำคัญที่ทำให้นางวันทองถูกประณามว่าเป็น \"หญิงสองใจ\"",
+          options: [
+            "ก. หนีตามขุนช้างไปตั้งแต่ยังไม่ได้แต่งงานกับขุนแผน",
+            "ข. ไม่ยอมรับพลายงามเป็นลูกของตนเองต่อหน้าพระพักตร์",
+            "ค. ไม่สามารถตัดสินใจเลือกได้ว่าจะอยู่กับขุนช้างหรือขุนแผนเมื่อถูกไต่สวน",
+            "ง. แอบส่งข่าวให้เมืองเชียงใหม่ทราบแผนการรบของพระไวย"
+          ],
+          answer: 2,
+          fact: "เมื่อสมเด็จพระพันวษาทรงไต่สวนและให้นางวันทองเลือกฝ่าย นางลังเลไม่กล้าตัดสินใจเพราะเห็นใจทั้งขุนช้างและขุนแผน จึงถูกประณามและนำไปสู่คำสั่งประหารชีวิต"
+        },
+        {
+          q: "ก่อนถูกนำไปประหารชีวิต นางวันทองได้ฝากฝังให้ผู้ใดช่วยดูแลพลายงาม (พระไวย)",
+          options: [
+            "ก. ขุนช้าง",
+            "ข. นางทองประศรี",
+            "ค. ขุนแผน",
+            "ง. สมเด็จพระพันวษา"
+          ],
+          answer: 2,
+          fact: "ก่อนสิ้นใจ นางวันทองยังคงเป็นห่วงบุตรชายมาก จึงฝากฝังให้ขุนแผนช่วยดูแลสั่งสอนพลายงาม (พระไวย) ต่อไป"
+        },
+        {
+          q: "เหตุการณ์ในตอน \"ขุนช้างถวายฎีกา\" ให้ข้อคิดสำคัญในเรื่องใดมากที่สุด",
+          options: [
+            "ก. ทรัพย์สมบัติและเงินทองสามารถซื้อความรักที่แท้จริงได้เสมอ",
+            "ข. การทำสงครามเป็นวิธีเดียวที่จะสร้างชื่อเสียงให้แก่ตนเองได้",
+            "ค. การใช้อำนาจและอารมณ์ตัดสินปัญหาอาจนำไปสู่โศกนาฏกรรม",
+            "ง. การเชื่อฟังคำทำนายของโหราจารย์จะทำให้ชีวิตปลอดภัยทุกประการ"
+          ],
+          answer: 2,
+          fact: "ความใจร้อนของพระไวย ความแค้นของขุนช้าง และพระพิโรธของสมเด็จพระพันวษา ล้วนสะท้อนว่าการใช้อารมณ์และอำนาจตัดสินปัญหาอาจนำไปสู่ความสูญเสียอันน่าเศร้า"
         }
       ];
 
@@ -1165,9 +1198,11 @@
 
       const LADDERS = { 4: 14, 9: 21, 18: 37, 28: 44 };
       const SNAKES  = { 16: 6, 25: 12, 34: 19, 47: 26, 49: 32 };
-      const SPECIAL_CELLS = [7, 13, 22, 31, 41];
+      const SPECIAL_CELLS = [2, 3, 6, 7, 13, 22, 31, 41];
       const POWERUP_CELLS = [5, 11, 20, 29, 39];
       const EVENT_CELLS   = [8, 17, 24, 33, 43];
+      // ผูกคำถามข้อ 11, 12, 13 เข้ากับช่อง 2, 3 และ 6 โดยตรง
+      const FIXED_CELL_QUIZ = { 2: 10, 3: 11, 6: 12 };
 
       const CHIBI_CHARS = {
         khunphaen: {
@@ -1332,12 +1367,12 @@
       };
 
       const CELL_CHARACTERS = {
-        2: "khunphaen",
-        3: "wanthong", 30: "wanthong",
+        15: "khunphaen",
+        14: "wanthong", 30: "wanthong",
         10: "masimok", 21: "masimok",
         29: "khunchang", 46: "khunchang",
         38: "kumanthong", 40: "kumanthong",
-        31: "plaingam", 42: "plaingam", 48: "plaingam"
+        32: "plaingam", 42: "plaingam", 48: "plaingam"
       };
 
       const CHAR_IMG_FILE_MAP = {
@@ -2287,7 +2322,10 @@
         if (quizAutoTimer) { clearTimeout(quizAutoTimer); quizAutoTimer = null; }
         if (quizCountdownInterval) { clearInterval(quizCountdownInterval); quizCountdownInterval = null; }
 
-        const quiz = getRandomQuiz();
+        const fixedIdx = (type === "special" && FIXED_CELL_QUIZ[player.position] !== undefined && QUIZ_BANK[FIXED_CELL_QUIZ[player.position]])
+          ? FIXED_CELL_QUIZ[player.position]
+          : null;
+        const quiz = (fixedIdx !== null) ? QUIZ_BANK[fixedIdx] : getRandomQuiz();
         currentQuizCorrectIdx = quiz.answer;
         const header = el("quizHeader");
         el("quizFeedbackBox").classList.add("hidden");
@@ -2681,7 +2719,7 @@
             return { q: i.q, options: i.options.slice(), answer: i.answer, fact: i.fact || "" };
           });
           persistQuizBank(); usedQuizIndices = []; renderQuizManagerList();
-          showProclamation("🔄", "คืนค่าคำถามเริ่มต้น 10 ข้อแล้ว");
+          showProclamation("🔄", "คืนค่าคำถามเริ่มต้น 13 ข้อแล้ว");
         });
 
         onClick("modeSoloBtn", function() { setTeamMode(false); });
