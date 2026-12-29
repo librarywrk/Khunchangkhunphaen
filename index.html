@@ -1,0 +1,2748 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>บันไดงูพิชิตความรู้: ขุนช้างขุนแผน (1–50) Deluxe Edition</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Prompt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      font-family: 'Prompt', sans-serif;
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: #fff6e5;
+      background-image: linear-gradient(135deg, #fff6e5 0%, #fde8d7 48%, #f8d7da 100%);
+      color: #3d2c2e;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    /* โหมดกลางคืน: Dark Royal Thai สีเข้มลายทอง */
+    body.dark-royal {
+      background-color: #161420;
+      background-image: radial-gradient(circle at 50% 0%, #2b2133 0%, #1a1523 55%, #110d17 100%);
+      color: #fef3c7;
+    }
+    body.dark-royal header h1 { color: #fde047 !important; }
+    body.dark-royal header p { color: #e5c158 !important; }
+    body.dark-royal .theme-card {
+      background-color: rgba(30, 24, 38, 0.92) !important;
+      border-color: #8c6239 !important;
+      color: #fef3c7 !important;
+    }
+    body.dark-royal .theme-subcard {
+      background-color: rgba(43, 33, 51, 0.9) !important;
+      border-color: #7c5832 !important;
+      color: #fef3c7 !important;
+    }
+    body.dark-royal .theme-text-muted {
+      color: #d6c5a9 !important;
+    }
+
+    /* เลเยอร์พื้นหลังภาพวรรณคดีไทยแบบเรียบหรู ไม่รก */
+    #thai-bg-art {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 1;
+      color: #8c6239;
+      transition: color 0.35s ease, opacity 0.35s ease;
+    }
+    #thai-bg-art .bg-pattern-layer {
+      opacity: 0.05;
+      transition: opacity 0.35s ease;
+    }
+    #thai-bg-art .bg-corner-layer {
+      opacity: 0.16;
+      transition: opacity 0.35s ease;
+    }
+    #thai-bg-art .bg-horizon-layer {
+      opacity: 0.14;
+      transition: opacity 0.35s ease;
+    }
+    body.dark-royal #thai-bg-art {
+      color: #e5c158;
+    }
+    body.dark-royal #thai-bg-art .bg-pattern-layer {
+      opacity: 0.07;
+    }
+    body.dark-royal #thai-bg-art .bg-corner-layer {
+      opacity: 0.22;
+    }
+    body.dark-royal #thai-bg-art .bg-horizon-layer {
+      opacity: 0.18;
+    }
+
+    header, main {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* กระดาน 10x5 รักษารูปทรง 10:5 เสมอ ขยายใหญ่คมชัดสำหรับหน้าจอห้องเรียน */
+    .board-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      aspect-ratio: 10 / 5;
+      overflow: hidden;
+      border-radius: 16px;
+    }
+    .board-wrapper.board-shake {
+      animation: boardShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+    @keyframes boardShake {
+      0%, 100% { transform: translate(0, 0); }
+      20%      { transform: translate(-6px, 3px); }
+      40%      { transform: translate(6px, -3px); }
+      60%      { transform: translate(-5px, -2px); }
+      80%      { transform: translate(5px, 2px); }
+    }
+
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      grid-template-rows: repeat(5, 1fr);
+      width: 100%;
+      height: 100%;
+      gap: 4px;
+      padding: 6px;
+      background: #fff3db;
+      border: 4px solid #b48a3e;
+      border-radius: 16px;
+      box-shadow: 0 18px 36px -12px rgba(92, 58, 33, 0.35), 0 0 0 2px #eab308;
+    }
+
+    .cell {
+      position: relative;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid rgba(180, 138, 62, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .cell-number {
+      position: absolute;
+      top: 3px;
+      left: 4px;
+      font-size: clamp(9px, 1.2vw, 13px);
+      font-weight: 700;
+      color: #5c3d2e;
+      line-height: 1.1;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: 4px;
+      padding: 1px 4px;
+      pointer-events: none;
+    }
+    body.dark-royal .cell-number {
+      background: rgba(22, 20, 32, 0.82);
+      color: #fde047;
+    }
+
+    .cell-badge {
+      font-size: clamp(12px, 2.2vw, 24px);
+      line-height: 1;
+      z-index: 1;
+      margin-top: 8px;
+    }
+
+    /* ตัวการ์ตูน Chibi SVG ประจำช่อง (Interactive) */
+    .chibi-char-btn {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 8px 2px 2px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      z-index: 4;
+      pointer-events: auto;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+    }
+    .chibi-char-btn:hover {
+      transform: scale(1.12) translateY(-2px);
+      filter: drop-shadow(0 4px 8px rgba(74, 44, 29, 0.45));
+      z-index: 8;
+    }
+    .chibi-char-svg {
+      width: 82%;
+      height: 82%;
+      max-width: 64px;
+      max-height: 64px;
+      object-fit: contain;
+    }
+    .chibi-tag {
+      position: absolute;
+      bottom: 1px;
+      right: 2px;
+      font-size: clamp(7px, 0.8vw, 9px);
+      font-weight: 700;
+      padding: 0 4px;
+      border-radius: 6px;
+      background: rgba(255, 250, 235, 0.92);
+      color: #4a2c1d;
+      border: 1px solid #8b5a2b;
+      line-height: 1.25;
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 5;
+    }
+    body.dark-royal .chibi-tag {
+      background: rgba(38, 22, 16, 0.92);
+      color: #fde047;
+      border-color: #eab308;
+    }
+
+    .cell-even         { background: linear-gradient(135deg, #fffdf7 0%, #fef3c7 100%); }
+    .cell-odd          { background: linear-gradient(135deg, #faedcd 0%, #f3d5a5 100%); }
+    .cell-ladder-start { background: linear-gradient(135deg, #dcfce7 0%, #86efac 100%); }
+    .cell-snake-head   { background: linear-gradient(135deg, #fee2e2 0%, #fca5a5 100%); }
+    .cell-special      { background: linear-gradient(135deg, #e0f2fe 0%, #7dd3fc 100%); }
+    .cell-powerup      { background: linear-gradient(135deg, #fef9c3 0%, #fde047 100%); }
+    .cell-event        { background: linear-gradient(135deg, #f3e8ff 0%, #d8b4fe 100%); }
+    .cell-finish       { background: linear-gradient(135deg, #fef08a 0%, #eab308 100%); box-shadow: inset 0 0 12px rgba(161, 98, 7, 0.35); }
+    .cell-start        { background: linear-gradient(135deg, #fecdd3 0%, #fda4af 100%); }
+
+    .svg-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .tokens-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .player-token {
+      position: absolute;
+      width: 6.2%;
+      height: 12.4%;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(12px, 1.9vw, 20px);
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 5px 12px rgba(61, 44, 46, 0.35);
+      transform: translate(-50%, -50%) scale(var(--token-scale, 1));
+      transition: left 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  top 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .player-token.active-turn {
+      z-index: 30;
+      animation: pulseToken 1.2s infinite ease-in-out;
+    }
+    @keyframes pulseToken {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.8), 0 5px 12px rgba(61, 44, 46, 0.35); }
+      50%      { box-shadow: 0 0 0 8px rgba(234, 179, 8, 0), 0 8px 18px rgba(61, 44, 46, 0.45); }
+    }
+
+    /* ป้ายของวิเศษและสถานะพิเศษบนการ์ดผู้เล่น (รองรับทั้งโหมดกลางวันและกลางคืน) */
+    .p-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.3;
+      border-width: 1px;
+      border-style: solid;
+      white-space: nowrap;
+    }
+    .p-badge-kuman { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+    .p-badge-horse { background: #ffedd5; color: #9a3412; border-color: #f97316; }
+    .p-badge-sword { background: #d1fae5; color: #065f46; border-color: #10b981; }
+    .p-badge-status-boost { background: #fef08a; color: #713f12; border-color: #eab308; }
+    .p-badge-status-skip  { background: #ffe4e6; color: #9f1239; border-color: #f43f5e; }
+    .p-badge-team  { background: #e0f2fe; color: #075985; border-color: #38bdf8; }
+    .p-badge-empty { background: #f8f1e7; color: #9c7a5c; border-color: #e6ccb2; font-weight: 500; }
+
+    body.dark-royal .p-badge-kuman { background: rgba(146, 64, 14, 0.35); color: #fde68a; border-color: #f59e0b; }
+    body.dark-royal .p-badge-horse { background: rgba(154, 52, 18, 0.35); color: #fed7aa; border-color: #fb923c; }
+    body.dark-royal .p-badge-sword { background: rgba(6, 95, 70, 0.4); color: #a7f3d0; border-color: #34d399; }
+    body.dark-royal .p-badge-status-boost { background: rgba(161, 98, 7, 0.45); color: #fef08a; border-color: #facc15; }
+    body.dark-royal .p-badge-status-skip  { background: rgba(159, 18, 57, 0.4); color: #fecdd3; border-color: #fb7185; }
+    body.dark-royal .p-badge-team  { background: rgba(7, 89, 133, 0.4); color: #bae6fd; border-color: #38bdf8; }
+    body.dark-royal .p-badge-empty { background: rgba(255, 255, 255, 0.06); color: #b9a58b; border-color: rgba(212, 163, 115, 0.28); }
+
+    /* ถาดลูกเต๋า 3 มิติ และเงา */
+    .dice-tray {
+      width: 78px;
+      height: 78px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 50% 40%, #8c1d32 0%, #5c1020 70%, #3a0812 100%);
+      border: 3px solid #f4d35e;
+      box-shadow:
+        inset 0 4px 12px rgba(0, 0, 0, 0.55),
+        0 0 0 2px #8b5a2b,
+        0 6px 14px rgba(58, 8, 18, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      perspective: 420px;
+      flex-shrink: 0;
+    }
+
+    .dice-shadow {
+      position: absolute;
+      width: 40px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.55);
+      filter: blur(4px);
+      bottom: 10px;
+      pointer-events: none;
+    }
+    .dice-shadow.tossing { animation: shadowBounce 0.9s ease-out; }
+    @keyframes shadowBounce {
+      0%   { transform: scale(0.45); opacity: 0.25; }
+      35%  { transform: scale(0.55); opacity: 0.3; }
+      65%  { transform: scale(1.1); opacity: 0.6; }
+      100% { transform: scale(1); opacity: 0.55; }
+    }
+
+    .dice-scene {
+      width: 44px;
+      height: 44px;
+      position: relative;
+      transform-style: preserve-3d;
+      z-index: 2;
+    }
+    .dice-cube {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: rotateX(-20deg) rotateY(25deg);
+    }
+    .dice-cube.tossing {
+      animation: diceThrowTumble 0.9s cubic-bezier(0.18, 0.89, 0.32, 1.15);
+    }
+    @keyframes diceThrowTumble {
+      0%   { transform: translate(-18px, -16px) scale(0.65) rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+      30%  { transform: translate(10px, -12px) scale(1.2) rotateX(360deg) rotateY(220deg) rotateZ(90deg); }
+      60%  { transform: translate(-4px, 4px) scale(0.95) rotateX(620deg) rotateY(460deg) rotateZ(200deg); }
+      100% { transform: translate(0, 0) scale(1) rotateX(900deg) rotateY(720deg) rotateZ(360deg); }
+    }
+
+    .dice-face {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border-radius: 9px;
+      background: radial-gradient(circle at 30% 25%, #fffef9 0%, #f5e6c8 68%, #e6ccb2 100%);
+      border: 2px solid #d4a373;
+      box-shadow: inset 0 0 0 1.5px #facc15, inset 0 0 6px rgba(127, 79, 36, 0.25);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      padding: 5px;
+      align-items: center;
+      justify-items: center;
+      backface-visibility: hidden;
+    }
+    .face-1 { transform: rotateY(0deg) translateZ(22px); }
+    .face-2 { transform: rotateY(90deg) translateZ(22px); }
+    .face-3 { transform: rotateY(180deg) translateZ(22px); }
+    .face-4 { transform: rotateY(-90deg) translateZ(22px); }
+    .face-5 { transform: rotateX(90deg) translateZ(22px); }
+    .face-6 { transform: rotateX(-90deg) translateZ(22px); }
+
+    .pip {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f59e0b 0%, #9e1b32 70%, #5c0f1d 100%);
+      box-shadow: 0 0 0 1px #fde047, inset 0 1px 1.5px rgba(255, 255, 255, 0.45);
+    }
+    .pip.pip-center-gold {
+      width: 10.5px;
+      height: 10.5px;
+      border-radius: 2px;
+      transform: rotate(45deg);
+      background: radial-gradient(circle at 35% 35%, #fde047 0%, #b91c1c 75%, #7f1d1d 100%);
+      box-shadow: 0 0 0 1.2px #eab308;
+    }
+
+    /* ปุ่มหลัก 3D ลายลงรักปิดทองสีแดงทับทิม */
+    .primary-btn {
+      position: relative;
+      background: linear-gradient(180deg, #c92a3e 0%, #9e1b32 55%, #6e1021 100%);
+      border: 2.5px solid #f4d35e;
+      color: #fffdf5;
+      text-shadow: 0 1px 2px rgba(42, 6, 12, 0.75);
+      box-shadow:
+        inset 0 2px 1px rgba(255, 245, 200, 0.45),
+        inset 0 -2px 3px rgba(58, 8, 18, 0.5),
+        0 0 0 1.5px #8b5a2b,
+        0 5px 0 #4a0a16,
+        0 10px 18px rgba(74, 10, 22, 0.45);
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, filter 0.15s ease, opacity 0.2s ease;
+    }
+    .primary-btn:hover:not(:disabled) {
+      filter: brightness(1.07);
+      transform: translateY(-2px);
+      box-shadow:
+        inset 0 2px 2px rgba(255, 245, 200, 0.58),
+        inset 0 -2px 3px rgba(58, 8, 18, 0.45),
+        0 0 0 1.5px #d4a373,
+        0 7px 0 #4a0a16,
+        0 14px 22px rgba(74, 10, 22, 0.5);
+    }
+    .primary-btn:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow:
+        inset 0 2px 3px rgba(42, 6, 12, 0.45),
+        0 0 0 1.5px #8b5a2b,
+        0 1px 0 #4a0a16,
+        0 3px 8px rgba(74, 10, 22, 0.35);
+    }
+    .primary-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      filter: grayscale(0.2);
+    }
+
+    /* ปุ่มรอง/ส่วนหัว 3D ธีมไทย */
+    .thai-btn-3d {
+      background: linear-gradient(180deg, #fffdf7 0%, #f5e6c8 100%);
+      border: 2px solid #b48a3e;
+      color: #4a2c1d;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.9),
+        0 3px 0 #8b5a2b,
+        0 5px 10px rgba(74, 44, 29, 0.22);
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, filter 0.15s ease;
+    }
+    .thai-btn-3d:hover:not(:disabled) {
+      filter: brightness(1.03);
+      transform: translateY(-1.5px);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+        0 4.5px 0 #8b5a2b,
+        0 8px 14px rgba(74, 44, 29, 0.28);
+    }
+    .thai-btn-3d:active:not(:disabled) {
+      transform: translateY(2.5px);
+      box-shadow:
+        inset 0 1px 2px rgba(74, 44, 29, 0.2),
+        0 0.5px 0 #8b5a2b,
+        0 2px 5px rgba(74, 44, 29, 0.2);
+    }
+    .thai-btn-3d.bgm-active {
+      background: linear-gradient(180deg, #ede9fe 0%, #c4b5fd 100%);
+      border-color: #6d28d9;
+      color: #3b0764;
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.8),
+        0 3px 0 #4c1d95,
+        0 5px 12px rgba(76, 29, 149, 0.3);
+    }
+
+    /* ปุ่มส่วนหัวสีทองอำพัน 3D */
+    .thai-btn-gold {
+      background: linear-gradient(180deg, #fef08a 0%, #eab308 100%);
+      border: 2px solid #92400e;
+      color: #451a03;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 220, 0.85),
+        0 3px 0 #78350f,
+        0 5px 12px rgba(146, 64, 14, 0.3);
+    }
+    .thai-btn-gold:hover:not(:disabled) {
+      transform: translateY(-1.5px);
+      filter: brightness(1.05);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 220, 0.95),
+        0 4.5px 0 #78350f,
+        0 8px 16px rgba(146, 64, 14, 0.36);
+    }
+    .thai-btn-gold:active:not(:disabled) {
+      transform: translateY(2.5px);
+      box-shadow:
+        inset 0 1px 2px rgba(120, 53, 15, 0.25),
+        0 0.5px 0 #78350f,
+        0 2px 5px rgba(146, 64, 14, 0.22);
+    }
+
+    /* ปุ่มส่วนหัวสีไม้สักสัมฤทธิ์ 3D */
+    .thai-btn-bronze {
+      background: linear-gradient(180deg, #a47148 0%, #7f5539 60%, #5c3a21 100%);
+      border: 2px solid #f4d35e;
+      color: #fffdf5;
+      text-shadow: 0 1px 2px rgba(38, 22, 12, 0.7);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 240, 200, 0.4),
+        0 3px 0 #3d2312,
+        0 5px 12px rgba(61, 35, 18, 0.35);
+    }
+    .thai-btn-bronze:hover:not(:disabled) {
+      transform: translateY(-1.5px);
+      filter: brightness(1.07);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 240, 200, 0.5),
+        0 4.5px 0 #3d2312,
+        0 8px 16px rgba(61, 35, 18, 0.42);
+    }
+    .thai-btn-bronze:active:not(:disabled) {
+      transform: translateY(2.5px);
+      box-shadow:
+        inset 0 1px 2px rgba(38, 22, 12, 0.4),
+        0 0.5px 0 #3d2312,
+        0 2px 5px rgba(61, 35, 18, 0.25);
+    }
+
+    /* โหมดกลางคืน: Dark Royal Thai สำหรับปุ่ม 3D */
+    body.dark-royal .thai-btn-3d {
+      background: linear-gradient(180deg, #3b2a3e 0%, #24192b 100%);
+      border-color: #d4a373;
+      color: #fde68a;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+      box-shadow:
+        inset 0 1.5px 1px rgba(254, 243, 199, 0.22),
+        0 3px 0 #140d19,
+        0 5px 12px rgba(0, 0, 0, 0.45);
+    }
+    body.dark-royal .thai-btn-3d.bgm-active {
+      background: linear-gradient(180deg, #5b21b6 0%, #3b0764 100%);
+      border-color: #fde047;
+      color: #fef08a;
+    }
+
+    /* ปุ่มเลือกโหมด/จำนวนผู้เล่นแบบ 3D Tactile */
+    .thai-choice-btn {
+      background: linear-gradient(180deg, #fffdf7 0%, #f7ebd2 100%);
+      border: 2px solid #d4a373;
+      color: #5c3d2e;
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.85),
+        0 3px 0 #b08968,
+        0 4px 8px rgba(74, 44, 29, 0.14);
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, background 0.15s ease;
+    }
+    .thai-choice-btn:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+        0 4px 0 #b08968,
+        0 6px 10px rgba(74, 44, 29, 0.2);
+    }
+    .thai-choice-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #b08968;
+    }
+    .thai-choice-btn.active {
+      background: linear-gradient(180deg, #ffe4e6 0%, #fecdd3 100%);
+      border: 2px solid #9e1b32;
+      color: #7c1d30;
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.75),
+        0 3px 0 #6e1021,
+        0 5px 12px rgba(158, 27, 50, 0.26);
+    }
+
+    .parchment-card {
+      background: linear-gradient(180deg, #fffdf5 0%, #faebd2 100%);
+      border: 4px solid #8b5a2b;
+      box-shadow: 0 0 0 2px #f4d35e, inset 0 0 22px rgba(180, 138, 62, 0.22), 0 20px 50px rgba(42, 20, 10, 0.45);
+      color: #4a2c1d;
+    }
+    .parchment-banner {
+      background: linear-gradient(180deg, #f3d5a5 0%, #e0b376 100%);
+      border: 2.5px solid #8b5a2b;
+      box-shadow: 0 3px 0 rgba(74, 44, 29, 0.18);
+    }
+
+    .modal-pop { animation: modalPop 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.92) translateY(10px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 90;
+    }
+
+    .proclamation-banner {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-140%);
+      z-index: 80;
+      pointer-events: none;
+      opacity: 0;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+    }
+    .proclamation-banner.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+    .proclamation-inner {
+      background: linear-gradient(135deg, rgba(124, 29, 48, 0.96) 0%, rgba(158, 27, 50, 0.96) 100%);
+      color: #fef08a;
+      border: 2.5px solid #facc15;
+      border-radius: 20px;
+      padding: 12px 26px;
+      text-align: center;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.38);
+    }
+
+    .log-scroll::-webkit-scrollbar { width: 6px; }
+    .log-scroll::-webkit-scrollbar-track { background: #fff3e6; border-radius: 10px; }
+    .log-scroll::-webkit-scrollbar-thumb { background: #d4a373; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <!-- เลเยอร์พื้นหลังลายไทยแบบเรียบหรู สบายตา -->
+  <div id="thai-bg-art" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" class="w-full h-full">
+      <defs>
+        <pattern id="bgPrajamYam" width="96" height="96" patternUnits="userSpaceOnUse">
+          <g fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M48 10 L62 34 L86 48 L62 62 L48 86 L34 62 L10 48 L34 34 Z" />
+            <path d="M48 24 L56 40 L72 48 L56 56 L48 72 L40 56 L24 48 L40 40 Z" />
+            <circle cx="48" cy="48" r="5" fill="currentColor" fill-opacity="0.35" stroke="none" />
+            <circle cx="48" cy="48" r="1.8" fill="none" stroke="currentColor" stroke-width="0.9" />
+          </g>
+        </pattern>
+      </defs>
+
+      <rect width="1440" height="900" fill="url(#bgPrajamYam)" class="bg-pattern-layer" />
+
+      <g class="bg-corner-layer" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <g transform="translate(18, 18)">
+          <path d="M0 110 C0 48, 48 0, 110 0" stroke-width="2.2" />
+          <path d="M12 88 C12 42, 42 12, 88 12" stroke-width="1.2" stroke-dasharray="4 4" />
+          <path d="M8 28 C18 14, 34 8, 52 12 C38 18, 26 28, 22 44 C16 36, 12 32, 8 28 Z" fill="currentColor" fill-opacity="0.22" stroke-width="1.4" />
+          <path d="M28 8 C22 18, 18 28, 14 42" stroke-width="1.2" />
+          <circle cx="14" cy="14" r="3" fill="currentColor" stroke="none" />
+        </g>
+        <g transform="translate(1422, 18) scale(-1, 1)">
+          <path d="M0 110 C0 48, 48 0, 110 0" stroke-width="2.2" />
+          <path d="M12 88 C12 42, 42 12, 88 12" stroke-width="1.2" stroke-dasharray="4 4" />
+          <path d="M8 28 C18 14, 34 8, 52 12 C38 18, 26 28, 22 44 C16 36, 12 32, 8 28 Z" fill="currentColor" fill-opacity="0.22" stroke-width="1.4" />
+          <path d="M28 8 C22 18, 18 28, 14 42" stroke-width="1.2" />
+          <circle cx="14" cy="14" r="3" fill="currentColor" stroke="none" />
+        </g>
+      </g>
+
+      <g class="bg-horizon-layer" transform="translate(18, 635)" fill="currentColor">
+        <g transform="translate(230, 58)" opacity="0.65">
+          <path d="M40 0 L43 44 L37 44 Z" />
+          <path d="M31 44 L49 44 L46 68 L34 68 Z" />
+          <path d="M22 68 C22 58, 58 58, 58 68 L64 96 L16 96 Z" />
+          <rect x="8" y="96" width="64" height="10" rx="2" />
+          <rect x="0" y="106" width="80" height="22" rx="2" />
+          <path d="M0 128 L80 128 L88 158 L-8 158 Z" />
+        </g>
+        <g transform="translate(0, 28)">
+          <path d="M22 108 L108 16 L194 108 L174 108 L108 42 L42 108 Z" />
+          <path d="M103 20 L108 0 L113 20 Z" />
+          <path d="M16 110 C22 100, 28 98, 32 104 L24 112 Z" />
+          <path d="M200 110 C194 100, 188 98, 184 104 L192 112 Z" />
+          <rect x="44" y="108" width="128" height="62" rx="2" fill-opacity="0.82" />
+          <rect x="34" y="168" width="148" height="7" rx="2" />
+          <rect x="46" y="175" width="8" height="64" />
+          <rect x="84" y="175" width="8" height="64" />
+          <rect x="124" y="175" width="8" height="64" />
+          <rect x="162" y="175" width="8" height="64" />
+        </g>
+        <path d="M-20 238 Q180 226, 360 242 T620 236" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.45" />
+      </g>
+
+      <g class="bg-horizon-layer" transform="translate(1030, 668)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M40 165 C85 165, 92 135, 130 135 C160 135, 165 152, 188 148 C206 144, 210 124, 240 124 C272 124, 285 148, 330 148 C365 148, 385 130, 415 134" stroke-width="2" opacity="0.7" />
+        <path d="M12 186 C75 186, 98 164, 148 166 C188 168, 218 182, 268 176 C318 170, 355 152, 415 160" stroke-width="1.4" opacity="0.5" />
+        <path d="M180 112 C202 100, 224 102, 236 116 C220 112, 204 114, 190 122" stroke-width="1.5" opacity="0.6" />
+        <g transform="translate(278, 128)" stroke-width="1.7">
+          <path d="M42 46 C42 18, 52 4, 58 0 C64 4, 74 18, 74 46 Z" fill="currentColor" fill-opacity="0.12" />
+          <path d="M42 46 C26 32, 18 16, 22 8 C34 12, 44 24, 48 44" />
+          <path d="M74 46 C90 32, 98 16, 94 8 C82 12, 72 24, 68 44" />
+          <path d="M36 48 C14 44, 4 34, 2 24 C16 26, 28 34, 38 46" />
+          <path d="M80 48 C102 44, 112 34, 114 24 C100 26, 88 34, 78 46" />
+          <path d="M22 50 Q58 58 94 50" stroke-width="1.4" opacity="0.7" />
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Canvas พลุกระดาษ -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- ป้ายประกาศโศลก/คำทักทายประจำตา -->
+  <div id="proclamationBanner" class="proclamation-banner">
+    <div class="proclamation-inner">
+      <div id="proclamationIcon" class="text-4xl mb-1">✨</div>
+      <div id="proclamationText" class="text-lg sm:text-2xl font-extrabold tracking-wide drop-shadow"></div>
+    </div>
+  </div>
+
+  <!-- แถบส่วนหัว -->
+  <header class="w-full max-w-[1440px] mx-auto px-3 sm:px-5 pt-3 pb-1.5 flex flex-wrap items-center justify-between gap-2.5">
+    <div class="flex items-center gap-2.5">
+      <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#9e1b32] to-[#d4a373] border-2 border-[#f4d35e] flex items-center justify-center text-2xl shadow-md text-white">🎲</div>
+      <div>
+        <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight text-[#7c1d30] leading-tight">
+          บันไดงูพิชิตความรู้: ขุนช้างขุนแผน
+          <span class="inline-block text-xs font-bold px-2 py-0.5 rounded-full bg-[#f4d35e] text-[#5c3d2e] align-middle ml-1">1–50</span>
+        </h1>
+        <p class="text-[11px] sm:text-xs text-[#7f5539]">Deluxe Edition • ตอนขุนช้างถวายฎีกา • ของวิเศษ • เหตุการณ์สุ่ม</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-1.5 flex-wrap">
+      <button type="button" id="themeToggleBtn" class="thai-btn-3d px-3 py-1.5 rounded-xl text-sm font-semibold flex items-center gap-1">
+        <span id="themeIcon">🌙</span> <span id="themeLabel" class="hidden sm:inline">โหมดกลางคืน</span>
+      </button>
+      <button type="button" id="fullscreenBtn" class="thai-btn-3d px-3 py-1.5 rounded-xl text-sm font-semibold flex items-center gap-1">
+        <span>⛶</span> <span class="hidden sm:inline">จอเต็ม</span>
+      </button>
+      <button type="button" id="openQuizMgrBtn" class="thai-btn-3d thai-btn-gold px-3 py-1.5 rounded-xl text-sm font-bold flex items-center gap-1">
+        <span>⚙️</span> <span class="hidden sm:inline">จัดการคำถาม</span>
+      </button>
+      <button type="button" id="soundToggleBtn" class="thai-btn-3d px-3 py-1.5 rounded-xl text-sm font-semibold flex items-center gap-1">
+        <span id="soundIcon">🔊</span> <span class="hidden sm:inline">เสียง</span>
+      </button>
+      <button type="button" id="bgmToggleBtn" class="thai-btn-3d px-3 py-1.5 rounded-xl text-sm font-semibold flex items-center gap-1">
+        <span id="bgmIcon">🎵</span> <span id="bgmLabel" class="hidden sm:inline">เพลงไทย</span>
+      </button>
+      <button type="button" id="openRulesBtn" class="thai-btn-3d px-3 py-1.5 rounded-xl text-sm font-semibold">📖 กติกา</button>
+      <button type="button" id="restartSetupBtn" class="thai-btn-3d thai-btn-bronze px-3.5 py-1.5 rounded-xl text-sm font-bold">🔄 เริ่มใหม่</button>
+    </div>
+  </header>
+
+  <!-- พื้นที่เล่นเกมหลัก (#gameScreen) -->
+  <main id="gameScreen" class="w-full max-w-[1440px] mx-auto px-3 sm:px-5 py-2 flex flex-col lg:flex-row gap-4 items-stretch lg:items-start justify-center">
+    <section class="flex-1 min-w-0 flex flex-col items-center gap-3">
+      <div class="board-wrapper" id="boardWrapper">
+        <div class="board-grid" id="boardGrid"></div>
+        <svg class="svg-overlay" id="svgOverlay" viewBox="0 0 1000 500" preserveAspectRatio="none"></svg>
+        <div class="tokens-layer" id="tokensLayer"></div>
+      </div>
+
+      <div class="theme-card w-full max-w-[1120px] flex flex-wrap justify-center gap-2.5 sm:gap-4 text-xs sm:text-sm bg-white/90 px-4 py-2.5 rounded-2xl border border-[#e6ccb2] shadow-sm text-[#5c3d2e]">
+        <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-[#86efac] border border-[#15803d] inline-block"></span> บันไดเรือนไทย</span>
+        <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-[#fca5a5] border border-[#b91c1c] inline-block"></span> พญานาค/งูจงอาง</span>
+        <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-[#7dd3fc] border border-[#0284c7] inline-block"></span> คำถาม (❓)</span>
+        <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-[#fde047] border border-[#ca8a04] inline-block"></span> ของวิเศษ (🎁)</span>
+        <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-[#d8b4fe] border border-[#7e22ce] inline-block"></span> เหตุการณ์ (⚡)</span>
+      </div>
+
+      <div class="theme-card w-full max-w-[1120px] bg-white/95 backdrop-blur-md rounded-3xl px-4 sm:px-6 pt-3.5 pb-4 shadow-lg border-2 border-[#e6ccb2] flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5 min-w-0 w-full sm:w-auto justify-center sm:justify-start">
+          <div id="currentPlayerAvatar" class="w-14 h-14 rounded-full flex items-center justify-center text-3xl border-[3px] border-white shadow-md shrink-0">🐯</div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap justify-center sm:justify-start">
+              <span id="currentPlayerName" class="font-extrabold text-lg sm:text-xl truncate max-w-[200px] sm:max-w-[260px]">ผู้เล่น 1</span>
+              <span id="turnBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#ffe8d6] text-[#9c2a49] shrink-0">พร้อมเริ่ม</span>
+            </div>
+            <div id="currentPlayerPos" class="theme-text-muted text-sm text-[#7f5539] font-medium mt-0.5">ตำแหน่งปัจจุบัน: ช่อง 1 / 50</div>
+          </div>
+        </div>
+
+        <div class="flex-1 flex flex-col items-center justify-center gap-1.5 min-w-0 px-2">
+          <div id="currentPlayerItemsBar" class="flex flex-wrap items-center justify-center gap-1.5 text-xs"></div>
+          <button type="button" id="useHorseBtn" class="thai-btn-3d thai-btn-gold hidden py-2 px-4 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shrink-0">
+            <span>🐴 ใช้ม้าสีหมอก (+2 แต้ม)</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-4 shrink-0">
+          <div class="dice-tray" aria-label="ถาดทอยลูกเต๋า 3 มิติ">
+            <div id="diceShadow" class="dice-shadow"></div>
+            <div class="dice-scene">
+              <div id="diceCube" class="dice-cube">
+                <div class="dice-face face-1"><span></span><span></span><span></span><span></span><span class="pip pip-center-gold"></span><span></span><span></span><span></span><span></span></div>
+                <div class="dice-face face-2"><span class="pip"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="pip"></span></div>
+                <div class="dice-face face-3"><span class="pip"></span><span></span><span></span><span></span><span class="pip"></span><span></span><span></span><span></span><span class="pip"></span></div>
+                <div class="dice-face face-4"><span class="pip"></span><span></span><span class="pip"></span><span></span><span></span><span></span><span class="pip"></span><span></span><span class="pip"></span></div>
+                <div class="dice-face face-5"><span class="pip"></span><span></span><span class="pip"></span><span></span><span class="pip"></span><span></span><span class="pip"></span><span></span><span class="pip"></span></div>
+                <div class="dice-face face-6"><span class="pip"></span><span></span><span class="pip"></span><span></span><span></span><span></span><span class="pip"></span><span></span><span class="pip"></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-col items-center gap-1.5">
+            <button type="button" id="rollBtn" class="primary-btn py-3.5 px-7 rounded-2xl text-white font-extrabold text-base sm:text-lg flex items-center justify-center gap-2 whitespace-nowrap">
+              <span>🎲 ทอยลูกเต๋า</span>
+            </button>
+            <p id="diceHint" class="theme-text-muted text-xs text-center text-[#7f5539] leading-none">กดปุ่มหรือ Spacebar</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="w-full lg:w-[280px] shrink-0 grid grid-cols-1 md:grid-cols-2 lg:flex lg:flex-col lg:self-stretch gap-3">
+      <div class="theme-card bg-white/95 rounded-3xl p-4 shadow-md border-2 border-[#e6ccb2]">
+        <h2 class="font-bold text-sm mb-2">👥 ผู้เล่น & ของวิเศษ</h2>
+        <div id="playersStatusList" class="flex flex-col gap-2"></div>
+      </div>
+
+      <div class="theme-card bg-white/95 rounded-3xl p-4 shadow-md border-2 border-[#e6ccb2] flex flex-col lg:flex-1 min-h-0">
+        <h2 class="font-bold text-sm mb-2">📜 บันทึกเหตุการณ์</h2>
+        <div id="gameLog" class="log-scroll h-64 lg:h-auto lg:flex-1 min-h-[200px] overflow-y-auto flex flex-col gap-1.5 pr-1 text-xs"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- หน้าตั้งค่าก่อนเริ่มเกม (#setupScreen) -->
+  <div id="setupScreen" class="fixed inset-0 bg-[#1a0d12]/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="modal-pop bg-white text-[#3d2c2e] rounded-3xl max-w-xl w-full max-h-[92vh] overflow-y-auto p-6 shadow-2xl border-2 border-[#e6ccb2]">
+      <div class="text-center mb-4">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[#ffe8d6] text-3xl mb-2">🐍🪜</div>
+        <h2 class="text-2xl font-extrabold text-[#7c1d30]">บันไดงู: ขุนช้างขุนแผน</h2>
+        <p class="text-sm text-[#7f5539] mt-1">เลือกจำนวนผู้เล่น ชื่อ สี อีโมจิ และโหมดการเล่น (กระดาน 1–50)</p>
+      </div>
+
+      <div class="mb-4 p-3 rounded-2xl bg-[#fff8ee] border border-[#e6ccb2] flex flex-wrap items-center justify-between gap-2">
+        <span class="text-sm font-bold text-[#5c3d2e]">โหมดการเล่น:</span>
+        <div class="flex gap-2">
+          <button type="button" id="modeSoloBtn" class="thai-choice-btn active px-3.5 py-1.5 rounded-xl text-sm font-bold">👤 เล่นเดี่ยว</button>
+          <button type="button" id="modeTeamBtn" class="thai-choice-btn px-3.5 py-1.5 rounded-xl text-sm font-bold">🛡️ เล่นเป็นทีม</button>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label class="block text-sm font-bold text-[#5c3d2e] mb-2">จำนวนผู้เล่น</label>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" id="countBtn2" class="thai-choice-btn py-2.5 rounded-xl font-bold">2 คน</button>
+          <button type="button" id="countBtn3" class="thai-choice-btn py-2.5 rounded-xl font-bold">3 คน</button>
+          <button type="button" id="countBtn4" class="thai-choice-btn py-2.5 rounded-xl font-bold">4 คน</button>
+        </div>
+      </div>
+
+      <div id="playerConfigContainer" class="flex flex-col gap-3 mb-5"></div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <button type="button" id="setupQuizMgrBtn" class="sm:w-auto px-4 py-3.5 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold border border-amber-300 transition">⚙️ จัดการคำถาม</button>
+        <button type="button" id="startGameBtn" class="primary-btn flex-1 py-3.5 rounded-2xl text-white font-bold text-lg">🚀 เริ่มเกมเลย!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal จัดการคลังคำถาม -->
+  <div id="quizManagerModal" class="fixed inset-0 bg-[#1a0d12]/75 backdrop-blur-sm z-[55] hidden items-center justify-center p-4">
+    <div class="modal-pop bg-white text-[#3d2c2e] rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto p-6 shadow-2xl border-2 border-[#e6ccb2]">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#7c1d30]">⚙️ จัดการคลังคำถาม</h2>
+          <p class="text-xs text-[#7f5539]">เพิ่ม แก้ไข ลบ และนำเข้า/ส่งออกไฟล์ JSON (บันทึกอัตโนมัติ)</p>
+        </div>
+        <button type="button" id="closeQuizMgrBtn" class="w-9 h-9 rounded-full bg-[#fff3e6] text-[#7f5539] font-bold hover:bg-[#ffe8d6] transition">✕</button>
+      </div>
+
+      <div class="flex flex-wrap gap-2 mb-4">
+        <button type="button" id="exportJsonBtn" class="px-3.5 py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 border border-emerald-300 text-xs sm:text-sm font-bold transition">📤 ส่งออกคำถาม (JSON)</button>
+        <label class="px-3.5 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 border border-sky-300 text-xs sm:text-sm font-bold transition cursor-pointer">
+          📥 นำเข้าคำถาม (JSON)
+          <input type="file" id="importJsonInput" accept=".json,application/json" class="hidden" />
+        </label>
+        <button type="button" id="resetQuizBankBtn" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs sm:text-sm font-bold transition ml-auto">🔄 คืนค่าเริ่มต้น 6 ข้อ</button>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-[#fffaf3] border border-[#e6ccb2] mb-5">
+        <h3 id="qmFormTitle" class="font-bold text-sm text-[#7c1d30] mb-3">➕ เพิ่มคำถามใหม่</h3>
+        <input type="hidden" id="qmEditIndex" value="-1" />
+        <div class="space-y-2.5">
+          <input type="text" id="qmQuestion" placeholder="พิมพ์โจทย์คำถาม..." class="w-full px-3 py-2 rounded-xl border border-[#ddb892] bg-white text-sm" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input type="text" id="qmOpt0" placeholder="ตัวเลือก ก." class="px-3 py-2 rounded-xl border border-[#ddb892] bg-white text-sm" />
+            <input type="text" id="qmOpt1" placeholder="ตัวเลือก ข." class="px-3 py-2 rounded-xl border border-[#ddb892] bg-white text-sm" />
+            <input type="text" id="qmOpt2" placeholder="ตัวเลือก ค." class="px-3 py-2 rounded-xl border border-[#ddb892] bg-white text-sm" />
+            <input type="text" id="qmOpt3" placeholder="ตัวเลือก ง." class="px-3 py-2 rounded-xl border border-[#ddb892] bg-white text-sm" />
+          </div>
+          <input type="text" id="qmFact" placeholder="เกร็ดความรู้หลังเฉลย (ไม่บังคับ)" class="w-full px-3 py-2 rounded-xl border border-[#ddb892] bg-white text-sm" />
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <select id="qmAnswer" class="px-3 py-1.5 rounded-xl border border-[#ddb892] bg-white text-sm font-semibold">
+              <option value="0">ก. (ตัวเลือกที่ 1)</option>
+              <option value="1">ข. (ตัวเลือกที่ 2)</option>
+              <option value="2">ค. (ตัวเลือกที่ 3)</option>
+              <option value="3">ง. (ตัวเลือกที่ 4)</option>
+            </select>
+            <div class="flex gap-2">
+              <button type="button" id="qmCancelEditBtn" class="hidden px-3 py-1.5 rounded-xl bg-slate-200 text-slate-700 text-sm font-bold">ยกเลิกแก้ไข</button>
+              <button type="button" id="qmSaveBtn" class="px-4 py-1.5 rounded-xl bg-[#9e1b32] text-white text-sm font-bold">💾 บันทึกคำถาม</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-sm font-bold text-[#5c3d2e] mb-2">รายการคำถามทั้งหมด (<span id="qmCount">0</span> ข้อ)</div>
+      <div id="qmList" class="space-y-2 max-h-60 overflow-y-auto pr-1 log-scroll"></div>
+    </div>
+  </div>
+
+  <!-- Modal คำถามปรนัย -->
+  <div id="quizModal" class="fixed inset-0 bg-[#1a0d12]/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="modal-pop bg-white text-[#3d2c2e] rounded-3xl max-w-lg w-full p-6 shadow-2xl border-2 border-[#e6ccb2]">
+      <div id="quizHeader" class="flex items-center gap-3 p-3.5 rounded-2xl mb-4 bg-sky-50 border border-sky-200">
+        <span id="quizIcon" class="text-3xl">❓</span>
+        <div>
+          <div id="quizEventTitle" class="font-extrabold text-[#3d2c2e]">ช่องคำถามพิเศษ!</div>
+          <div id="quizEventRule" class="text-xs sm:text-sm text-[#5c3d2e]">ตอบถูกได้รางวัล • ตอบผิดถอยหลัง</div>
+        </div>
+      </div>
+      <div id="kumanHelperBox" class="hidden mb-3">
+        <button type="button" id="useKumanBtn" class="w-full py-2 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-400 text-amber-900 font-bold text-sm transition">
+          👶 เรียก "กุมารทอง" ช่วยบอกใบ้ (ตัดตัวเลือกผิด 2 ข้อ)
+        </button>
+      </div>
+      <h3 id="quizQuestionText" class="text-base sm:text-lg font-bold leading-snug mb-3">คำถาม...</h3>
+      <div id="quizOptions" class="grid grid-cols-1 gap-2 mb-3"></div>
+      <div id="quizFeedbackBox" class="hidden mt-3 space-y-2.5">
+        <div id="quizFeedback" class="p-3 rounded-2xl text-sm font-bold text-center"></div>
+        <div id="quizFactBox" class="p-3 rounded-2xl bg-amber-50 border border-amber-300 text-amber-950 text-xs sm:text-sm">
+          <span class="font-bold">💡 เกร็ดความรู้: </span><span id="quizFactText"></span>
+        </div>
+        <button type="button" id="quizContinueBtn" class="primary-btn w-full py-2.5 rounded-xl text-white font-bold text-sm">ไปต่อ ▶️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal ถามใช้ดาบฟ้าฟื้น -->
+  <div id="swordModal" class="fixed inset-0 bg-[#1a0d12]/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="modal-pop bg-white text-[#3d2c2e] rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-sky-400 text-center">
+      <div class="text-5xl mb-2">🐍🗡️</div>
+      <h3 class="text-xl font-extrabold mb-2">เหยียบหัวพญานาค/งูจงอาง!</h3>
+      <p class="text-sm text-[#5c3d2e] mb-5">คุณมี <b>"ดาบฟ้าฟื้น"</b> อยู่ในมือ ต้องการใช้ป้องกันงูกัดฟรี 1 ครั้งโดยไม่ต้องตอบคำถามไหม?</p>
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <button type="button" id="useSwordYesBtn" class="flex-1 py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold transition">🗡️ ใช้ดาบฟ้าฟื้นกันงู</button>
+        <button type="button" id="useSwordNoBtn" class="flex-1 py-3 rounded-2xl bg-[#fff3e6] hover:bg-[#ffe8d6] text-[#7f5539] font-bold border border-[#e6ccb2] transition">❓ เก็บไว้ก่อน (ตอบคำถาม)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal แจ้งเตือนของวิเศษ/เหตุการณ์สุ่ม -->
+  <div id="eventModal" class="fixed inset-0 bg-[#1a0d12]/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="modal-pop bg-white text-[#3d2c2e] rounded-3xl max-w-sm w-full p-6 shadow-2xl border-2 border-[#f4d35e] text-center">
+      <div id="eventModalIcon" class="text-5xl mb-2">🎁</div>
+      <h3 id="eventModalTitle" class="text-xl font-extrabold text-[#7c1d30] mb-1">ได้รับของวิเศษ!</h3>
+      <p id="eventModalDesc" class="text-sm text-[#5c3d2e] mb-5">รายละเอียด...</p>
+      <button type="button" id="eventModalBtn" class="primary-btn w-full py-2.5 rounded-xl text-white font-bold">ตกลง</button>
+    </div>
+  </div>
+
+  <!-- Modal การ์ดแนะนำตัวละครแบบ Interactive -->
+  <div id="charBioModal" class="fixed inset-0 bg-[#1a0d12]/75 backdrop-blur-sm z-[65] hidden items-center justify-center p-4">
+    <div class="modal-pop parchment-card rounded-3xl max-w-sm w-full p-5 text-center relative">
+      <button type="button" id="closeCharBioBtn" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#e0b376] hover:bg-[#d4a373] text-[#4a2c1d] font-bold border border-[#8b5a2b] transition">✕</button>
+      <div class="parchment-banner inline-block px-4 py-1 rounded-full text-xs font-extrabold text-[#4a2c1d] mb-2">
+        📜 แนะนำตัวละครวรรณคดี
+      </div>
+      <div id="charBioSvgBox" class="w-40 h-40 mx-auto my-2 p-1.5 flex items-center justify-center rounded-2xl bg-white/80 border-2 border-[#8b5a2b]/40 shadow-inner overflow-hidden"></div>
+      <div class="flex items-center justify-center gap-2 mb-2.5">
+        <label for="charBioUploadInput" class="cursor-pointer px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-400 text-amber-950 text-xs font-bold transition shadow-sm">
+          📷 อัปโหลดรูปจริงของตัวละครนี้
+        </label>
+        <input type="file" id="charBioUploadInput" accept="image/png,image/jpeg,image/webp" class="hidden" />
+        <button type="button" id="charBioResetImgBtn" class="hidden px-2.5 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 border border-rose-300 text-rose-800 text-xs font-bold transition shadow-sm">
+          🗑️ คืนค่ารูปเริ่มต้น
+        </button>
+      </div>
+      <h3 id="charBioName" class="text-2xl font-extrabold text-[#7c1d30]">ชื่อตัวละคร</h3>
+      <div id="charBioRole" class="text-xs font-bold text-[#8b5a2b] mb-3">บทบาท</div>
+      <div class="text-left space-y-2 text-xs sm:text-sm bg-white/65 p-3 rounded-2xl border border-[#d4a373]">
+        <div><span class="font-bold text-[#7c1d30]">✨ คุณลักษณะเด่น: </span><span id="charBioTraits"></span></div>
+        <div><span class="font-bold text-[#8b5a2b]">💡 เกร็ดวรรณคดี: </span><span id="charBioLore"></span></div>
+      </div>
+      <button type="button" id="charBioOkBtn" class="primary-btn w-full mt-4 py-2.5 rounded-xl text-white font-bold text-sm">ปิดการ์ด</button>
+    </div>
+  </div>
+
+  <!-- Modal กติกา -->
+  <div id="rulesModal" class="fixed inset-0 bg-[#1a0d12]/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="modal-pop bg-white text-[#3d2c2e] rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-[#e6ccb2]">
+      <h2 class="text-xl font-extrabold text-[#7c1d30] mb-3">📖 กติกาการเล่น</h2>
+      <ul class="space-y-2 text-sm text-[#5c3d2e] mb-5">
+        <li class="flex gap-2"><span>🪜</span><span><b>ฐานบันไดเรือนไทย:</b> ตอบถูกปีนขึ้นทันที ตอบผิดอยู่ที่เดิม</span></li>
+        <li class="flex gap-2"><span>🐍</span><span><b>หัวพญานาค/งูจงอาง:</b> ตอบถูกกันงูได้ ตอบผิดไหลลงหางงู</span></li>
+        <li class="flex gap-2"><span>❓</span><span><b>ช่องคำถามพิเศษ:</b> ตอบถูกเดินหน้า +2 ช่อง ตอบผิดถอยหลัง 1 ช่อง</span></li>
+        <li class="flex gap-2"><span>🎁</span><span><b>ช่องของวิเศษ:</b> สุ่มรับ กุมารทอง (50:50), ม้าสีหมอก (+2 แต้ม), ดาบฟ้าฟื้น (กันงูฟรี 1 ครั้ง)</span></li>
+        <li class="flex gap-2"><span>⚡</span><span><b>ช่องเหตุการณ์สุ่ม:</b> ลุ้นเดินหน้าหรือถอยหลังตามท้องเรื่องวรรณคดี</span></li>
+      </ul>
+      <button type="button" id="closeRulesBtn" class="w-full py-2.5 rounded-xl bg-[#7f5539] text-white font-bold hover:bg-[#6a442d] transition">เข้าใจแล้ว</button>
+    </div>
+  </div>
+
+  <!-- Modal ผู้ชนะ & ตารางสรุปอันดับ -->
+  <div id="winnerModal" class="fixed inset-0 bg-[#1a0d12]/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="modal-pop bg-white text-[#3d2c2e] rounded-3xl max-w-xl w-full max-h-[92vh] overflow-y-auto p-6 shadow-2xl border-4 border-[#f4d35e] text-center">
+      <div class="text-5xl mb-1 animate-bounce">🏆</div>
+      <div class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-bold text-xs mb-2">ยินดีด้วย! ผู้ชนะของเกมนี้คือ</div>
+      <div id="winnerAvatar" class="w-16 h-16 mx-auto rounded-full flex items-center justify-center text-3xl border-4 border-white shadow-lg my-2"></div>
+      <h2 id="winnerName" class="text-2xl sm:text-3xl font-extrabold text-[#7c1d30] mb-1">ผู้เล่น 1</h2>
+      <p class="text-[#7f5539] text-xs sm:text-sm mb-4">พิชิตช่อง 50 เส้นชัยสีทองได้สำเร็จ! 🎉</p>
+
+      <div id="teamLeaderboardSection" class="hidden text-left mb-4">
+        <h3 class="text-sm font-extrabold text-[#7c1d30] mb-2">🛡️ สรุปคะแนนรวมทีม</h3>
+        <div class="overflow-x-auto rounded-2xl border border-[#e6ccb2]">
+          <table class="w-full text-xs sm:text-sm border-collapse">
+            <thead class="bg-amber-100 text-amber-950">
+              <tr>
+                <th class="py-2 px-3 text-center">อันดับ</th>
+                <th class="py-2 px-3">ชื่อทีม</th>
+                <th class="py-2 px-2 text-center">ช่องรวม</th>
+                <th class="py-2 px-2 text-center text-emerald-800">ตอบถูก</th>
+                <th class="py-2 px-2 text-center text-rose-800">ตอบผิด</th>
+              </tr>
+            </thead>
+            <tbody id="teamLeaderboardBody" class="divide-y divide-[#f0e4d7] bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="text-left mb-5 overflow-x-auto rounded-2xl border border-[#e6ccb2]">
+        <table class="w-full text-xs sm:text-sm border-collapse">
+          <thead class="bg-[#fff3e6] text-[#5c3d2e]">
+            <tr>
+              <th class="py-2 px-2.5 text-center">อันดับ</th>
+              <th class="py-2 px-2.5">ผู้เล่น</th>
+              <th class="py-2 px-2 text-center">ช่อง</th>
+              <th class="py-2 px-2 text-center text-emerald-700">ถูก</th>
+              <th class="py-2 px-2 text-center text-rose-700">ผิด</th>
+              <th class="py-2 px-2.5">ฉายา</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboardBody" class="divide-y divide-[#f0e4d7] bg-white"></tbody>
+        </table>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <button type="button" id="playAgainBtn" class="primary-btn flex-1 py-3 rounded-2xl text-white font-bold">🔄 เล่นอีกรอบ</button>
+        <button type="button" id="changePlayersBtn" class="flex-1 py-3 rounded-2xl bg-[#fff3e6] text-[#7f5539] font-bold border border-[#e6ccb2] hover:bg-[#ffe8d6] transition">⚙️ เปลี่ยนผู้เล่น</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- สคริปต์หลักทั้งหมดรวมอยู่ในแท็ก <script> เดียวท้าย <body> -->
+  <script>
+    (function() {
+      "use strict";
+
+      const QUIZ_STORAGE_KEY = "khunchaeng_quiz_bank_deluxe_v1";
+      const DEFAULT_QUIZ_BANK = [
+        {
+          q: "ชื่อเดิมของขุนแผนคืออะไร",
+          options: ["ก. พลายชุมพล", "ข. พลายงาม", "ค. พลายแก้ว", "ง. พลายเพชร"],
+          answer: 2,
+          fact: "พลายแก้วคือชื่อเดิมของขุนแผน ก่อนบวชเณรและรับราชการจนได้บรรดาศักดิ์เป็นขุนแผนแสนสะท้าน"
+        },
+        {
+          q: "ของวิเศษ 3 อย่างที่มักพูดถึงคู่กับขุนแผนคืออะไร",
+          options: [
+            "ก. พระขรรค์วิเศษ ตะกรุดทอง และช้างเอราวัณ",
+            "ข. ดาบอาญาสิทธิ์ นางพราย และม้าเหล็ก",
+            "ค. ดาบฟ้าฟื้น กุมารทอง และม้าสีหมอก",
+            "ง. ดาบวิเศษ นางกวัก และม้าแก้ว"
+          ],
+          answer: 2,
+          fact: "ของวิเศษคู่กายขุนแผนคือ ดาบฟ้าฟื้น (ตีจากเหล็กอาถรรพ์), กุมารทอง และม้าสีหมอกที่วิ่งเร็วดังลมพัด"
+        },
+        {
+          q: "คำว่า \"ถวายฎีกา\" หมายถึงอะไร",
+          options: [
+            "ก. การขอพระราชทานสิ่งของจากพระมหากษัตริย์",
+            "ข. การแจ้งข่าวสารเกี่ยวกับบ้านเมืองต่อขุนนาง",
+            "ค. การยื่นคำร้องทุกข์หรือขอความเป็นธรรมจากราษฎรทูลเกล้าฯ ถวายต่อพระมหากษัตริย์",
+            "ง. การรายงานผลการปฏิบัติงานต่อเจ้าเมือง"
+          ],
+          answer: 2,
+          fact: "ในสมัยโบราณ ราษฎรที่เดือดร้อนและไม่ได้รับความเป็นธรรมสามารถยื่นหนังสือร้องทุกข์ (ฎีกา) ต่อพระมหากษัตริย์ได้โดยตรง"
+        },
+        {
+          q: "ขุนช้างถวายฎีกาเพื่อร้องทุกข์เรื่องใด",
+          options: [
+            "ก. ขุนแผนลักพาตัวนางลาวทองไปจากเมือง",
+            "ข. นางวันทองหนีตามชายอื่นไปโดยไม่บอกกล่าว",
+            "ค. พลายงาม หรือ พระไวย พาแม่ของตนออกจากเรือนขุนช้าง",
+            "ง. ขุนแผนยึดทรัพย์สินและบ้านเรือนของขุนช้าง"
+          ],
+          answer: 2,
+          fact: "พระไวยลอบพานางวันทองออกจากเรือนขุนช้างไปอยู่กับตน ทำให้ขุนช้างโกรธแค้นจึงไปถวายฎีกาฟ้องร้อง"
+        },
+        {
+          q: "ขุนช้างใช้วิธีใดในการถวายฎีกาต่อสมเด็จพระพันวษา",
+          options: [
+            "ก. แอบนำฎีกาไปวางไว้หน้าพระตำหนัก",
+            "ข. รอขบวนเสด็จแล้วว่ายน้ำไปขวางเรือเพื่อยื่นฎีกา",
+            "ค. ลอยคออยู่กลางน้ำ ชูหนังสือฎีกาเหนือศีรษะและร้องทูลขณะเสด็จประพาสทางชลมารค",
+            "ง. ฝากขุนนางคนสนิทให้นำฎีกาขึ้นทูลเกล้าฯ ถวายแทน"
+          ],
+          answer: 2,
+          fact: "ขุนช้างใช้ความกล้าเสี่ยงชีวิตว่ายน้ำไปลอยคอชูหนังสือฎีกาเหนือศีรษะขณะเรือพระที่นั่งเสด็จผ่านมา"
+        },
+        {
+          q: "ใครเป็นผู้รับสั่งให้ประหารชีวิตนางวันทอง",
+          options: ["ก. ขุนช้าง", "ข. ขุนแผน", "ค. สมเด็จพระพันวษา", "ง. พระไวย"],
+          answer: 2,
+          fact: "สมเด็จพระพันวษาทรงกริ้วที่นางวันทองลังเลไม่ยอมเลือกอย่างเด็ดขาดว่าจะอยู่กับผู้ใด จึงมีพระราชโองการให้ประหารชีวิต"
+        }
+      ];
+
+      function loadQuizBank() {
+        try {
+          const saved = localStorage.getItem(QUIZ_STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (e) {}
+        return DEFAULT_QUIZ_BANK.map(function(i) {
+          return { q: i.q, options: i.options.slice(), answer: i.answer, fact: i.fact || "" };
+        });
+      }
+
+      function persistQuizBank() {
+        try { localStorage.setItem(QUIZ_STORAGE_KEY, JSON.stringify(QUIZ_BANK)); } catch (e) {}
+      }
+
+      let QUIZ_BANK = loadQuizBank();
+
+      const LADDERS = { 4: 14, 9: 21, 18: 37, 28: 44 };
+      const SNAKES  = { 16: 6, 25: 12, 34: 19, 47: 26, 49: 32 };
+      const SPECIAL_CELLS = [7, 13, 22, 31, 41];
+      const POWERUP_CELLS = [5, 11, 20, 29, 39];
+      const EVENT_CELLS   = [8, 17, 24, 33, 43];
+
+      const CHIBI_CHARS = {
+        khunphaen: {
+          name: "ขุนแผน",
+          short: "ขุนแผน",
+          role: "ทหารเอกแห่งกรุงศรีอยุธยา (ชื่อเดิม: พลายแก้ว)",
+          traits: "เก่งกล้า ฉลาดหลักแหลม มีวิชาอาคมเข้มขลัง และเป็นยอดนักรบ",
+          lore: "มีของวิเศษคู่กาย 3 อย่าง คือ ดาบฟ้าฟื้น กุมารทอง และม้าสีหมอก",
+          svg: '<svg viewBox="0 0 100 100" class="chibi-char-svg">' +
+            '<g stroke="#4a2c1d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">' +
+              '<path d="M26 70 L78 24 L84 29 L31 76 Z" fill="#e2e8f0"/>' +
+              '<path d="M26 70 L20 82 L26 86 L34 73 Z" fill="#8b5a2b"/>' +
+              '<circle cx="29" cy="72" r="4" fill="#facc15"/>' +
+              '<path d="M36 52 Q50 48 64 52 L68 82 Q50 86 32 82 Z" fill="#1d4ed8"/>' +
+              '<path d="M35 66 Q50 70 65 66 L64 76 Q50 80 36 76 Z" fill="#be123c"/>' +
+              '<rect x="44" y="67" width="12" height="8" rx="2" fill="#facc15"/>' +
+              '<path d="M30 82 L70 82 L67 94 L54 94 L50 86 L46 94 L33 94 Z" fill="#1e3a8a"/>' +
+              '<ellipse cx="50" cy="36" rx="22" ry="19" fill="#fde2c4"/>' +
+              '<path d="M26 30 Q26 10 50 10 Q74 10 74 30 Q62 20 50 20 Q38 20 26 30 Z" fill="#3b2314"/>' +
+              '<circle cx="50" cy="11" r="9" fill="#3b2314"/>' +
+              '<path d="M40 16 Q50 12 60 16" fill="none" stroke="#facc15" stroke-width="3.2"/>' +
+              '<circle cx="42" cy="37" r="3.6" fill="#3b2314" stroke="none"/>' +
+              '<circle cx="58" cy="37" r="3.6" fill="#3b2314" stroke="none"/>' +
+              '<circle cx="43" cy="35.8" r="1.2" fill="#fff" stroke="none"/>' +
+              '<circle cx="59" cy="35.8" r="1.2" fill="#fff" stroke="none"/>' +
+              '<path d="M36 31 Q42 28 46 31" fill="none" stroke-width="2.4"/>' +
+              '<path d="M54 31 Q58 28 64 31" fill="none" stroke-width="2.4"/>' +
+              '<path d="M45 45 Q50 49 55 45" fill="#fff" stroke-width="1.8"/>' +
+              '<ellipse cx="35" cy="42" rx="3" ry="1.8" fill="#fca5a5" opacity="0.65" stroke="none"/>' +
+              '<ellipse cx="65" cy="42" rx="3" ry="1.8" fill="#fca5a5" opacity="0.65" stroke="none"/>' +
+            '</g></svg>'
+        },
+        wanthong: {
+          name: "นางวันทอง",
+          short: "วันทอง",
+          role: "นางเอกของเรื่อง (ชื่อเดิม: นางพิมพิลาไลย)",
+          traits: "รูปงาม กิริยาอ่อนช้อย จิตใจอ่อนโยน และเป็นศูนย์กลางความรักของเรื่อง",
+          lore: "สวมสไบสีชมพูลายทอง เกล้ามวยสูงประดับดอกไม้ทอง สง่างามแบบกุลสตรีไทย",
+          svg: '<svg viewBox="0 0 100 100" class="chibi-char-svg">' +
+            '<g stroke="#4a2c1d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">' +
+              '<path d="M27 36 Q24 68 32 76 L68 76 Q76 68 73 36 Z" fill="#2c1a10"/>' +
+              '<path d="M35 54 Q50 50 65 54 L70 92 L30 92 Z" fill="#db2777"/>' +
+              '<path d="M34 55 L64 68 L61 76 L32 62 Z" fill="#f9a8d4"/>' +
+              '<path d="M34 84 L66 84" stroke="#facc15" stroke-width="3"/>' +
+              '<path d="M36 70 Q50 73 64 70" fill="none" stroke="#facc15" stroke-width="3.2"/>' +
+              '<rect x="45" y="67" width="10" height="8" rx="2" fill="#facc15"/>' +
+              '<ellipse cx="50" cy="36" rx="21" ry="19" fill="#fde2c4"/>' +
+              '<path d="M27 32 Q28 11 50 11 Q72 11 73 32 Q60 22 50 22 Q40 22 27 32 Z" fill="#3b2314"/>' +
+              '<circle cx="50" cy="11" r="8.5" fill="#3b2314"/>' +
+              '<circle cx="59" cy="14" r="4.5" fill="#facc15"/>' +
+              '<circle cx="59" cy="14" r="2" fill="#fde047" stroke="none"/>' +
+              '<circle cx="42" cy="37" r="3.6" fill="#3b2314" stroke="none"/>' +
+              '<circle cx="58" cy="37" r="3.6" fill="#3b2314" stroke="none"/>' +
+              '<circle cx="43.2" cy="35.6" r="1.2" fill="#fff" stroke="none"/>' +
+              '<circle cx="59.2" cy="35.6" r="1.2" fill="#fff" stroke="none"/>' +
+              '<path d="M46 45 Q50 48 54 45" fill="none" stroke-width="2"/>' +
+              '<ellipse cx="35" cy="42" rx="3.2" ry="1.8" fill="#f9a8d4" opacity="0.7" stroke="none"/>' +
+              '<ellipse cx="65" cy="42" rx="3.2" ry="1.8" fill="#f9a8d4" opacity="0.7" stroke="none"/>' +
+              '<circle cx="29" cy="41" r="2.6" fill="#facc15"/>' +
+              '<circle cx="71" cy="41" r="2.6" fill="#facc15"/>' +
+            '</g></svg>'
+        },
+        masimok: {
+          name: "ม้าสีหมอก",
+          short: "ม้าสีหมอก",
+          role: "ม้าวิเศษคู่ใจของขุนแผน",
+          traits: "ว่องไว สง่างาม ซื่อสัตย์ และวิ่งได้เร็วดังลมพัด",
+          lore: "เป็นม้าสีขาวผ่องประดับบังเหียนและปลอกคอทองคำลายไทย คู่ใจยามขุนแผนออกศึก",
+          svg: '<svg viewBox="0 0 100 100" class="chibi-char-svg">' +
+            '<g stroke="#4a2c1d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">' +
+              '<path d="M74 62 Q89 58 88 80 Q82 78 76 72 Z" fill="#f1f5f9"/>' +
+              '<path d="M36 60 L34 90 L42 90 L44 74 L58 74 L60 90 L68 90 L70 60 Z" fill="#ffffff"/>' +
+              '<ellipse cx="52" cy="62" rx="22" ry="13" fill="#ffffff"/>' +
+              '<path d="M26 30 Q30 14 40 20 L48 56 L30 56 Z" fill="#ffffff"/>' +
+              '<path d="M20 34 Q18 22 30 22 Q44 22 44 36 Q42 46 28 46 Q20 44 20 34 Z" fill="#ffffff"/>' +
+              '<path d="M26 22 L28 11 L35 20 Z" fill="#f8fafc"/>' +
+              '<path d="M34 22 L38 11 L43 22 Z" fill="#f8fafc"/>' +
+              '<path d="M34 22 Q46 26 48 42 Q40 36 36 28 Z" fill="#e2e8f0"/>' +
+              '<circle cx="29" cy="31" r="3" fill="#3b2314" stroke="none"/>' +
+              '<circle cx="30" cy="30" r="1" fill="#fff" stroke="none"/>' +
+              '<path d="M23 40 L42 36" fill="none" stroke="#eab308" stroke-width="3"/>' +
+              '<path d="M34 52 Q48 64 62 54" fill="none" stroke="#eab308" stroke-width="4.5"/>' +
+              '<circle cx="48" cy="59" r="3.6" fill="#facc15"/>' +
+              '<rect x="33" y="87" width="10" height="5" rx="1.5" fill="#78350f"/>' +
+              '<rect x="59" y="87" width="10" height="5" rx="1.5" fill="#78350f"/>' +
+            '</g></svg>'
+        },
+        khunchang: {
+          name: "ขุนช้าง",
+          short: "ขุนช้าง",
+          role: "มหาเศรษฐีแห่งเมืองสุพรรณบุรี",
+          traits: "มั่งคั่ง มีอำนาจ ใจร้อน และทุ่มเทเพื่อความรักจนกล้าถวายฎีกา",
+          lore: "มีเอกลักษณ์ศีรษะล้าน หนวดดำ รูปร่างท้วม สวมชุดแดงเลือดหมูคาดผ้าทอง",
+          svg: '<svg viewBox="0 0 100 100" class="chibi-char-svg">' +
+            '<g stroke="#4a2c1d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">' +
+              '<path d="M24 54 Q50 48 76 54 L78 82 Q50 88 22 82 Z" fill="#881337"/>' +
+              '<path d="M28 66 Q50 72 72 66 L71 76 Q50 81 29 76 Z" fill="#eab308"/>' +
+              '<path d="M28 82 L72 82 L70 94 L56 94 L50 86 L44 94 L30 94 Z" fill="#9f1239"/>' +
+              '<path d="M34 62 Q50 68 66 62" fill="none" stroke="#fde2c4" stroke-width="8"/>' +
+              '<ellipse cx="50" cy="34" rx="23" ry="21" fill="#fde2c4"/>' +
+              '<ellipse cx="42" cy="20" rx="5" ry="2.6" fill="#fff" opacity="0.65" stroke="none"/>' +
+              '<path d="M34 28 L44 32" stroke="#2c1a10" stroke-width="3.2"/>' +
+              '<path d="M66 28 L56 32" stroke="#2c1a10" stroke-width="3.2"/>' +
+              '<circle cx="40" cy="36" r="3.4" fill="#2c1a10" stroke="none"/>' +
+              '<circle cx="60" cy="36" r="3.4" fill="#2c1a10" stroke="none"/>' +
+              '<path d="M36 45 Q44 41 50 46 Q56 41 64 45 Q57 48 50 47 Q43 48 36 45 Z" fill="#2c1a10"/>' +
+              '<circle cx="26" cy="36" r="4.5" fill="#fde2c4"/>' +
+              '<circle cx="74" cy="36" r="4.5" fill="#fde2c4"/>' +
+            '</g></svg>'
+        },
+        kumanthong: {
+          name: "กุมารทอง",
+          short: "กุมารทอง",
+          role: "ของวิเศษคู่กายและผู้ช่วยของขุนแผน",
+          traits: "ร่าเริง ว่องไว ภักดี และคอยเตือนภัยช่วยเหลือขุนแผนเสมอ",
+          lore: "เด็กน้อยผูกจุกรัดทอง นั่งบนหมอนแดงลายทอง ถือลูกแก้วทองคำเรืองแสง",
+          svg: '<svg viewBox="0 0 100 100" class="chibi-char-svg">' +
+            '<g stroke="#4a2c1d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">' +
+              '<ellipse cx="50" cy="86" rx="30" ry="9" fill="#b91c1c"/>' +
+              '<ellipse cx="50" cy="86" rx="26" ry="6" fill="none" stroke="#facc15" stroke-width="1.8" stroke-dasharray="4 3"/>' +
+              '<path d="M34 62 Q50 56 66 62 L68 82 Q50 86 32 82 Z" fill="#dc2626"/>' +
+              '<path d="M36 52 Q50 48 64 52 L64 68 L36 68 Z" fill="#fde2c4"/>' +
+              '<path d="M40 53 Q50 61 60 53" fill="none" stroke="#eab308" stroke-width="2.8"/>' +
+              '<circle cx="50" cy="65" r="8.5" fill="#facc15"/>' +
+              '<circle cx="47" cy="62" r="2.2" fill="#fff" opacity="0.7" stroke="none"/>' +
+              '<ellipse cx="50" cy="34" rx="21" ry="18" fill="#fde2c4"/>' +
+              '<path d="M29 29 Q32 13 50 13 Q68 13 71 29 Q60 20 50 20 Q40 20 29 29 Z" fill="#3b2314"/>' +
+              '<circle cx="50" cy="11" r="8.5" fill="#3b2314"/>' +
+              '<path d="M42 15 Q50 11 58 15" fill="none" stroke="#facc15" stroke-width="3"/>' +
+              '<circle cx="42" cy="34" r="3.6" fill="#3b2314" stroke="none"/>' +
+              '<circle cx="58" cy="34" r="3.6" fill="#3b2314" stroke="none"/>' +
+              '<circle cx="43.2" cy="32.8" r="1.2" fill="#fff" stroke="none"/>' +
+              '<circle cx="59.2" cy="32.8" r="1.2" fill="#fff" stroke="none"/>' +
+              '<path d="M44 43 Q50 49 56 43 Z" fill="#f43f5e" stroke-width="1.8"/>' +
+            '</g></svg>'
+        },
+        plaingam: {
+          name: "พลายงาม",
+          short: "พลายงาม",
+          role: "บุตรชายของขุนแผนและนางวันทอง (ต่อมาคือ พระไวย)",
+          traits: "กตัญญู กล้าหาญ คล่องแคล่ว และฉลาดเฉลียวเกินวัย",
+          lore: "เป็นต้นเหตุให้เกิดตอนขุนช้างถวายฎีกา เนื่องจากพานางวันทองออกจากเรือนขุนช้าง",
+          svg: '<svg viewBox="0 0 100 100" class="chibi-char-svg">' +
+            '<g stroke="#4a2c1d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">' +
+              '<path d="M35 54 Q50 50 65 54 L67 78 Q50 82 33 78 Z" fill="#b48a5a"/>' +
+              '<path d="M33 78 L67 78 L65 92 L53 92 L50 84 L47 92 L35 92 Z" fill="#5c3a21"/>' +
+              '<path d="M42 68 Q56 64 52 80 Q46 92 56 90" fill="none" stroke="#92400e" stroke-width="4.5"/>' +
+              '<path d="M42 68 Q56 64 52 80 Q46 92 56 90" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="3 2"/>' +
+              '<ellipse cx="50" cy="35" rx="21" ry="18.5" fill="#fde2c4"/>' +
+              '<path d="M29 30 Q30 13 50 13 Q70 13 71 30 Q60 21 50 21 Q40 21 29 30 Z" fill="#3b2314"/>' +
+              '<circle cx="50" cy="11" r="8" fill="#3b2314"/>' +
+              '<path d="M42 15 Q50 12 58 15" fill="none" stroke="#facc15" stroke-width="2.8"/>' +
+              '<circle cx="42" cy="35" r="3.5" fill="#3b2314" stroke="none"/>' +
+              '<circle cx="58" cy="35" r="3.5" fill="#3b2314" stroke="none"/>' +
+              '<circle cx="43.2" cy="33.8" r="1.2" fill="#fff" stroke="none"/>' +
+              '<circle cx="59.2" cy="33.8" r="1.2" fill="#fff" stroke="none"/>' +
+              '<path d="M45 44 Q50 47.5 55 44" fill="none" stroke-width="2"/>' +
+              '<ellipse cx="35" cy="41" rx="2.8" ry="1.6" fill="#fca5a5" opacity="0.65" stroke="none"/>' +
+              '<ellipse cx="65" cy="41" rx="2.8" ry="1.6" fill="#fca5a5" opacity="0.65" stroke="none"/>' +
+            '</g></svg>'
+        }
+      };
+
+      const CELL_CHARACTERS = {
+        2: "khunphaen",
+        3: "wanthong", 30: "wanthong",
+        10: "masimok", 21: "masimok",
+        29: "khunchang", 46: "khunchang",
+        38: "kumanthong", 40: "kumanthong",
+        31: "plaingam", 42: "plaingam", 48: "plaingam"
+      };
+
+      const CHAR_IMG_FILE_MAP = {
+        khunchang: "khunchang.png",
+        khunphaen: "khunphaen.png",
+        plaingam: "plai.png",
+        kumanthong: "kuman.png",
+        masimok: "horse.png",
+        wanthong: "wanthong.png"
+      };
+
+      const CHAR_IMG_STORAGE_MAP = {
+        khunchang: "charImg_khunchang",
+        khunphaen: "charImg_khunphaen",
+        plaingam: "charImg_plaingam",
+        kumanthong: "charImg_kumanthong",
+        masimok: "charImg_masimok",
+        wanthong: "charImg_wanthong"
+      };
+
+      let currentBioCharKey = null;
+
+      function getCharStorageKey(charKey) {
+        return CHAR_IMG_STORAGE_MAP[charKey] || ("charImg_" + charKey);
+      }
+
+      function hasUploadedCharImage(charKey) {
+        try { return !!localStorage.getItem(getCharStorageKey(charKey)); }
+        catch (e) { return false; }
+      }
+
+      function getCustomCharImage(charKey) {
+        try {
+          const uploaded = localStorage.getItem(getCharStorageKey(charKey));
+          if (uploaded) return uploaded;
+        } catch (e) {}
+        return CHAR_IMG_FILE_MAP[charKey] || "";
+      }
+
+      function createCharSvgNode(charKey, isModal) {
+        const c = CHIBI_CHARS[charKey];
+        if (!c) return document.createDocumentFragment();
+        const wrap = document.createElement("div");
+        wrap.innerHTML = isModal
+          ? c.svg.replace('class="chibi-char-svg"', 'class="w-full h-full object-contain"')
+          : c.svg;
+        return wrap.firstElementChild || document.createDocumentFragment();
+      }
+
+      function appendCharVisual(container, charKey, isModal) {
+        const c = CHIBI_CHARS[charKey];
+        if (!container || !c) return;
+        const src = getCustomCharImage(charKey);
+        if (src) {
+          const img = document.createElement("img");
+          img.src = src;
+          img.alt = c.name;
+          img.className = isModal ? "w-full h-full object-contain rounded-xl" : "chibi-char-svg rounded-md";
+          img.style.objectFit = "contain";
+          img.addEventListener("error", function() {
+            const fallbackNode = createCharSvgNode(charKey, isModal);
+            if (img.parentNode) {
+              img.parentNode.replaceChild(fallbackNode, img);
+            }
+          });
+          container.appendChild(img);
+        } else {
+          container.appendChild(createCharSvgNode(charKey, isModal));
+        }
+      }
+
+      function openCharBio(charKey) {
+        const c = CHIBI_CHARS[charKey];
+        if (!c) return;
+        currentBioCharKey = charKey;
+        playTone(620, 0.08, "triangle", 0.05);
+        const svgBox = el("charBioSvgBox");
+        if (svgBox) {
+          svgBox.innerHTML = "";
+          appendCharVisual(svgBox, charKey, true);
+        }
+        el("charBioName").textContent = c.name;
+        el("charBioRole").textContent = c.role;
+        el("charBioTraits").textContent = c.traits;
+        el("charBioLore").textContent = c.lore;
+        el("charBioResetImgBtn").classList.toggle("hidden", !hasUploadedCharImage(charKey));
+        el("charBioModal").classList.remove("hidden");
+        el("charBioModal").classList.add("flex");
+      }
+
+      function closeCharBio() {
+        currentBioCharKey = null;
+        el("charBioModal").classList.add("hidden");
+        el("charBioModal").classList.remove("flex");
+      }
+
+      const POWERUPS = [
+        { id: "kuman", name: "กุมารทอง", icon: "👶", desc: "บอกใบ้ 50:50 ในหน้าคำถาม (ตัดตัวเลือกผิด 2 ข้อ)" },
+        { id: "horse", name: "ม้าสีหมอก", icon: "🐴", desc: "กดใช้ก่อนทอยเต๋าเพื่อบวกแต้มเดินหน้าเพิ่ม +2 ช่อง" },
+        { id: "sword", name: "ดาบฟ้าฟื้น", icon: "🗡️", desc: "ใช้ป้องกันงูกัดได้ฟรี 1 ครั้งโดยไม่ต้องตอบคำถาม" }
+      ];
+
+      const RANDOM_EVENTS = [
+        { icon: "👑", title: "ได้รับพระราชทานรางวัล!", desc: "ทำความดีความชอบ เดินหน้า 3 ช่อง", steps: 3 },
+        { icon: "🌧️", title: "ฝนตกน้ำท่วมขบวนเสด็จ!", desc: "ทางน้ำเชี่ยวกราก ถอยหลัง 2 ช่อง", steps: -2 },
+        { icon: "🐎", title: "ม้าสีหมอกพาวิ่งลัด!", desc: "เดินทางไวดั่งใจนึก เดินหน้า 2 ช่อง", steps: 2 },
+        { icon: "🛶", title: "พบขบวนเสด็จทางชลมารค", desc: "ต้องหยุดรอเข้าเฝ้า ถอยหลัง 1 ช่อง", steps: -1 }
+      ];
+
+      const AVATAR_CHOICES = ["🐯", "🐼", "🦊", "🐸", "🦁", "🦄"];
+      const COLOR_CHOICES = [
+        { name: "แดงทับทิม", hex: "#b83b5e" },
+        { name: "น้ำเงิน",    hex: "#2563eb" },
+        { name: "เขียว",     hex: "#059669" },
+        { name: "ส้มทอง",    hex: "#d97706" },
+        { name: "ม่วง",      hex: "#7c3aed" },
+        { name: "แดงสด",     hex: "#dc2626" }
+      ];
+      const DEFAULT_TEAMS = ["ทีมสุพรรณบุรี", "ทีมกาญจนบุรี", "ทีมอยุธยา", "ทีมสุโขทัย"];
+
+      const DICE_ROTATIONS = {
+        1: { x: 0,   y: 0 },
+        2: { x: 0,   y: -90 },
+        3: { x: 0,   y: -180 },
+        4: { x: 0,   y: 90 },
+        5: { x: -90, y: 0 },
+        6: { x: 90,  y: 0 }
+      };
+
+      let teamMode = false;
+      let setupPlayerCount = 2;
+      let setupPlayersData = [
+        { name: "ผู้เล่น 1", emoji: "🐯", color: "#b83b5e", team: "ทีมสุพรรณบุรี" },
+        { name: "ผู้เล่น 2", emoji: "🐼", color: "#2563eb", team: "ทีมกาญจนบุรี" },
+        { name: "ผู้เล่น 3", emoji: "🦊", color: "#059669", team: "ทีมอยุธยา" },
+        { name: "ผู้เล่น 4", emoji: "🐸", color: "#d97706", team: "ทีมสุโขทัย" }
+      ];
+
+      let players = [];
+      let currentPlayerIndex = 0;
+      let isBusy = false;
+      let horseBonusActive = false;
+      let usedQuizIndices = [];
+      let currentQuizCorrectIdx = -1;
+      let quizAutoTimer = null;
+      let quizCountdownInterval = null;
+      let proclamationTimer = null;
+
+      let soundEnabled = true;
+      let bgmEnabled = false;
+      let bgmTimer = null;
+      let bgmStep = 0;
+      let isDarkTheme = false;
+      let audioCtx = null;
+      let confettiAnim = null;
+
+      function el(id) { return document.getElementById(id); }
+
+      function escapeHtml(str) {
+        return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function sleep(ms) { return new Promise(function(resolve) { setTimeout(resolve, ms); }); }
+
+      // ============================================================
+      // ระบบเสียง Web Audio API (ธีมไทย: ระนาดเอก ขิม กลองทัด)
+      // ============================================================
+      function initAudio() {
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(function() {});
+        } catch (e) {}
+      }
+
+      function playTone(freq, duration, type, volume) {
+        if (!soundEnabled) return;
+        try {
+          initAudio();
+          if (!audioCtx) return;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type || "sine";
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(volume || 0.06, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + (duration || 0.12));
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + (duration || 0.12));
+        } catch (e) {}
+      }
+
+      function createNoiseBuffer(durationSec) {
+        const sampleRate = audioCtx.sampleRate;
+        const length = Math.floor(sampleRate * durationSec);
+        const buffer = audioCtx.createBuffer(1, length, sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < length; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
+        return buffer;
+      }
+
+      function playRanatNote(freq, duration, volume, isBgm) {
+        if (isBgm ? !bgmEnabled : !soundEnabled) return;
+        try {
+          initAudio();
+          if (!audioCtx) return;
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const overtone = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          const overGain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, now);
+          overtone.type = "sine";
+          overtone.frequency.setValueAtTime(freq * 2, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(volume, now + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+          overGain.gain.setValueAtTime(0.0001, now);
+          overGain.gain.linearRampToValueAtTime(volume * 0.25, now + 0.008);
+          overGain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.6);
+          osc.connect(gain);
+          overtone.connect(overGain);
+          overGain.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          overtone.start(now);
+          osc.stop(now + duration + 0.02);
+          overtone.stop(now + duration + 0.02);
+        } catch (e) {}
+      }
+
+      function playDrumThud(startFreq, endFreq, duration, volume) {
+        if (!soundEnabled) return;
+        try {
+          initAudio();
+          if (!audioCtx) return;
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(startFreq, now);
+          osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
+          gain.gain.setValueAtTime(volume, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        } catch (e) {}
+      }
+
+      const THAI_BGM_MELODY = [
+        523.25, 659.25, 783.99, 880.00, 783.99, 659.25, 587.33, 523.25,
+        659.25, 783.99, 1046.50, 880.00, 783.99, 659.25, 587.33, 0,
+        587.33, 659.25, 783.99, 523.25, 587.33, 659.25, 523.25, 0,
+        783.99, 880.00, 1046.50, 880.00, 783.99, 659.25, 523.25, 0
+      ];
+
+      function playThaiBGM() {
+        stopThaiBGM();
+        if (!bgmEnabled) return;
+        initAudio();
+        bgmStep = 0;
+        bgmTimer = setInterval(function() {
+          if (!bgmEnabled) { stopThaiBGM(); return; }
+          const freq = THAI_BGM_MELODY[bgmStep % THAI_BGM_MELODY.length];
+          if (freq > 0) {
+            playRanatNote(freq, 0.48, 0.032, true);
+          }
+          bgmStep++;
+        }, 420);
+      }
+
+      function stopThaiBGM() {
+        if (bgmTimer) {
+          clearInterval(bgmTimer);
+          bgmTimer = null;
+        }
+      }
+
+      function toggleBGM() {
+        bgmEnabled = !bgmEnabled;
+        const btn = el("bgmToggleBtn");
+        const label = el("bgmLabel");
+        if (bgmEnabled) {
+          btn.classList.add("bgm-active");
+          el("bgmIcon").textContent = "🎶";
+          if (label) label.textContent = "ปิดเพลง";
+          playThaiBGM();
+        } else {
+          btn.classList.remove("bgm-active");
+          el("bgmIcon").textContent = "🎵";
+          if (label) label.textContent = "เพลงไทย";
+          stopThaiBGM();
+        }
+      }
+
+      function playDiceRollSFX() {
+        if (!soundEnabled) return;
+        try {
+          initAudio();
+          if (!audioCtx) return;
+          const baseFreq = 260 + Math.random() * 190;
+          playRanatNote(baseFreq, 0.06, 0.055, false);
+          playDrumThud(140, 75, 0.05, 0.035);
+        } catch (e) {}
+      }
+
+      function playStepSound() {
+        playRanatNote(440, 0.075, 0.045, false);
+      }
+
+      function playPowerUpSound() {
+        [523.25, 659.25, 783.99, 1046.50].forEach(function(f, idx) {
+          setTimeout(function() { playRanatNote(f, 0.16, 0.065, false); }, idx * 80);
+        });
+      }
+
+      function playCorrectSound() {
+        playRanatNote(587.33, 0.13, 0.075, false);
+        setTimeout(function() { playRanatNote(880.00, 0.24, 0.08, false); }, 105);
+      }
+
+      function playWrongSound() {
+        playDrumThud(190, 95, 0.22, 0.08);
+        setTimeout(function() { playTone(185, 0.22, "sawtooth", 0.045); }, 100);
+      }
+
+      function playLadderClimbSFX() {
+        const notes = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];
+        notes.forEach(function(f, idx) {
+          setTimeout(function() { playRanatNote(f, 0.18, 0.07, false); }, idx * 75);
+        });
+      }
+
+      function playSnakeBiteSFX() {
+        if (!soundEnabled) return;
+        try {
+          initAudio();
+          if (!audioCtx) return;
+          playDrumThud(150, 48, 0.36, 0.16);
+          setTimeout(function() {
+            if (!audioCtx || !soundEnabled) return;
+            const now = audioCtx.currentTime;
+            const noise = audioCtx.createBufferSource();
+            noise.buffer = createNoiseBuffer(0.32);
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = "bandpass";
+            filter.frequency.setValueAtTime(3200, now);
+            filter.Q.setValueAtTime(3.2, now);
+            const gain = audioCtx.createGain();
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(0.09, now + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.32);
+            noise.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioCtx.destination);
+            noise.start(now);
+            noise.stop(now + 0.34);
+          }, 80);
+        } catch (e) {}
+      }
+
+      function playWinFanfareSFX() {
+        if (!soundEnabled) return;
+        playDrumThud(130, 52, 0.28, 0.16);
+        setTimeout(function() { playDrumThud(130, 52, 0.28, 0.14); }, 280);
+        const fanfare = [523.25, 659.25, 783.99, 659.25, 783.99, 1046.50, 1046.50];
+        fanfare.forEach(function(f, idx) {
+          setTimeout(function() { playRanatNote(f, idx === fanfare.length - 1 ? 0.55 : 0.2, 0.09, false); }, idx * 120);
+        });
+      }
+
+      function showProclamation(icon, text) {
+        const banner = el("proclamationBanner");
+        if (!banner) return;
+        el("proclamationIcon").textContent = icon || "✨";
+        el("proclamationText").textContent = text || "";
+        banner.classList.add("show");
+        if (proclamationTimer) clearTimeout(proclamationTimer);
+        proclamationTimer = setTimeout(function() { banner.classList.remove("show"); }, 2000);
+      }
+
+      function triggerBoardShake() {
+        const w = el("boardWrapper");
+        if (!w) return;
+        w.classList.remove("board-shake");
+        void w.offsetWidth;
+        w.classList.add("board-shake");
+        setTimeout(function() { w.classList.remove("board-shake"); }, 500);
+      }
+
+      function getCellRowCol(cellNum) {
+        const safeNum = Math.max(1, Math.min(50, Number(cellNum) || 1));
+        const rowFromBottom = Math.floor((safeNum - 1) / 10);
+        const offsetInRow = (safeNum - 1) % 10;
+        const col = (rowFromBottom % 2 === 0) ? offsetInRow : (9 - offsetInRow);
+        const row = 4 - rowFromBottom;
+        return { row: row, col: col };
+      }
+
+      function getCellCenterSVG(cellNum) {
+        const p = getCellRowCol(cellNum);
+        return { x: p.col * 100 + 50, y: p.row * 100 + 50 };
+      }
+
+      function getCellCenterPercent(cellNum) {
+        const p = getCellRowCol(cellNum);
+        return { x: (p.col + 0.5) * 10, y: (p.row + 0.5) * 20 };
+      }
+
+      function buildBoard() {
+        const grid = el("boardGrid");
+        if (!grid) return;
+        grid.innerHTML = "";
+        for (let row = 0; row < 5; row++) {
+          for (let col = 0; col < 10; col++) {
+            const rowFromBottom = 4 - row;
+            const cellNum = (rowFromBottom % 2 === 0)
+              ? (rowFromBottom * 10 + col + 1)
+              : (rowFromBottom * 10 + (9 - col) + 1);
+
+            const cell = document.createElement("div");
+            cell.id = "cell-" + cellNum;
+            let extraClass = ((row + col) % 2 === 0) ? "cell-even" : "cell-odd";
+            let badge = "";
+            if (cellNum === 50) { extraClass = "cell-finish"; badge = "🏁"; }
+            else if (cellNum === 1) { extraClass = "cell-start"; }
+            else if (LADDERS[cellNum]) { extraClass = "cell-ladder-start"; }
+            else if (SNAKES[cellNum]) { extraClass = "cell-snake-head"; }
+            else if (SPECIAL_CELLS.includes(cellNum)) { extraClass = "cell-special"; badge = "❓"; }
+            else if (POWERUP_CELLS.includes(cellNum)) { extraClass = "cell-powerup"; badge = "🎁"; }
+            else if (EVENT_CELLS.includes(cellNum)) { extraClass = "cell-event"; badge = "⚡"; }
+
+            cell.className = "cell " + extraClass;
+            const numSpan = document.createElement("span");
+            numSpan.className = "cell-number";
+            numSpan.textContent = String(cellNum);
+            cell.appendChild(numSpan);
+
+            if (badge) {
+              const badgeSpan = document.createElement("span");
+              badgeSpan.className = "cell-badge";
+              badgeSpan.textContent = badge;
+              cell.appendChild(badgeSpan);
+            }
+
+            const charKey = CELL_CHARACTERS[cellNum];
+            if (charKey && CHIBI_CHARS[charKey]) {
+              const charBtn = document.createElement("button");
+              charBtn.type = "button";
+              charBtn.className = "chibi-char-btn";
+              charBtn.title = "คลิกเพื่อดูข้อมูล " + CHIBI_CHARS[charKey].name;
+              appendCharVisual(charBtn, charKey, false);
+              const tag = document.createElement("span");
+              tag.className = "chibi-tag";
+              tag.textContent = CHIBI_CHARS[charKey].short;
+              charBtn.appendChild(tag);
+              charBtn.addEventListener("click", function(ev) {
+                ev.stopPropagation();
+                openCharBio(charKey);
+              });
+              cell.appendChild(charBtn);
+            }
+
+            grid.appendChild(cell);
+          }
+        }
+        drawSnakesAndLadders();
+      }
+
+      function drawSnakesAndLadders() {
+        const svg = el("svgOverlay");
+        if (!svg) return;
+        svg.setAttribute("viewBox", "0 0 1000 500");
+        svg.innerHTML = "";
+        const ns = "http://www.w3.org/2000/svg";
+        function mk(tag, attrs) {
+          const node = document.createElementNS(ns, tag);
+          Object.keys(attrs).forEach(function(k) { node.setAttribute(k, attrs[k]); });
+          return node;
+        }
+
+        Object.keys(LADDERS).forEach(function(startStr) {
+          const start = getCellCenterSVG(Number(startStr));
+          const end = getCellCenterSVG(LADDERS[startStr]);
+          const dx = end.x - start.x, dy = end.y - start.y;
+          const len = Math.hypot(dx, dy) || 1;
+          const nx = (-dy / len) * 14, ny = (dx / len) * 14;
+          const g = mk("g", { opacity: "0.85" });
+          const steps = Math.max(4, Math.floor(len / 34));
+          for (let i = 1; i < steps; i++) {
+            const t = i / steps;
+            const rx = start.x + dx * t, ry = start.y + dy * t;
+            g.appendChild(mk("line", { x1: rx + nx, y1: ry + ny, x2: rx - nx, y2: ry - ny, stroke: "#8b5a2b", "stroke-width": 7, "stroke-linecap": "round" }));
+            g.appendChild(mk("line", { x1: rx + nx, y1: ry + ny, x2: rx - nx, y2: ry - ny, stroke: "#facc15", "stroke-width": 2.5, "stroke-linecap": "round" }));
+          }
+          [1, -1].forEach(function(s) {
+            g.appendChild(mk("line", { x1: start.x + nx * s, y1: start.y + ny * s, x2: end.x + nx * s, y2: end.y + ny * s, stroke: "#5c3a21", "stroke-width": 9, "stroke-linecap": "round" }));
+            g.appendChild(mk("line", { x1: start.x + nx * s, y1: start.y + ny * s, x2: end.x + nx * s, y2: end.y + ny * s, stroke: "#d97706", "stroke-width": 4, "stroke-linecap": "round" }));
+          });
+          svg.appendChild(g);
+        });
+
+        const themes = [
+          { body: "#047857", dark: "#064e3b", scale: "#fde047" },
+          { body: "#9f1239", dark: "#881337", scale: "#fbbf24" },
+          { body: "#065f46", dark: "#022c22", scale: "#facc15" },
+          { body: "#b91c1c", dark: "#7f1d1d", scale: "#fde047" },
+          { body: "#0f766e", dark: "#134e4a", scale: "#fcd34d" }
+        ];
+        Object.keys(SNAKES).forEach(function(headStr, idx) {
+          const head = getCellCenterSVG(Number(headStr));
+          const tail = getCellCenterSVG(SNAKES[headStr]);
+          const theme = themes[idx % themes.length];
+          const dx = tail.x - head.x, dy = tail.y - head.y;
+          const len = Math.hypot(dx, dy) || 1;
+          const nx = (-dy / len) * 28, ny = (dx / len) * 28;
+          const dPath = "M " + head.x + " " + head.y + " C " + (head.x + dx * 0.3 + nx) + " " + (head.y + dy * 0.3 + ny) + ", " + (head.x + dx * 0.7 - nx) + " " + (head.y + dy * 0.7 - ny) + ", " + tail.x + " " + tail.y;
+          const g = mk("g", { opacity: "0.85" });
+          g.appendChild(mk("path", { d: dPath, fill: "none", stroke: theme.dark, "stroke-width": 15, "stroke-linecap": "round" }));
+          g.appendChild(mk("path", { d: dPath, fill: "none", stroke: theme.body, "stroke-width": 11, "stroke-linecap": "round" }));
+          g.appendChild(mk("path", { d: dPath, fill: "none", stroke: theme.scale, "stroke-width": 4.2, "stroke-linecap": "round", "stroke-dasharray": "6 12" }));
+          g.appendChild(mk("circle", { cx: head.x, cy: head.y, r: 13, fill: theme.body, stroke: theme.scale, "stroke-width": 2.4 }));
+          g.appendChild(mk("circle", { cx: head.x - 4, cy: head.y - 3, r: 3, fill: "#fbbf24" }));
+          g.appendChild(mk("circle", { cx: head.x + 4, cy: head.y - 3, r: 3, fill: "#fbbf24" }));
+          g.appendChild(mk("circle", { cx: head.x - 4, cy: head.y - 3, r: 1.4, fill: "#111" }));
+          g.appendChild(mk("circle", { cx: head.x + 4, cy: head.y - 3, r: 1.4, fill: "#111" }));
+          svg.appendChild(g);
+        });
+      }
+
+      function setTeamMode(enabled) {
+        teamMode = enabled;
+        el("modeSoloBtn").className = !teamMode
+          ? "thai-choice-btn active px-3.5 py-1.5 rounded-xl text-sm font-bold"
+          : "thai-choice-btn px-3.5 py-1.5 rounded-xl text-sm font-bold";
+        el("modeTeamBtn").className = teamMode
+          ? "thai-choice-btn active px-3.5 py-1.5 rounded-xl text-sm font-bold"
+          : "thai-choice-btn px-3.5 py-1.5 rounded-xl text-sm font-bold";
+        renderSetupPlayers();
+      }
+
+      function setPlayerCount(count) {
+        setupPlayerCount = count;
+        [2, 3, 4].forEach(function(n) {
+          const btn = el("countBtn" + n);
+          if (!btn) return;
+          btn.className = (n === count)
+            ? "thai-choice-btn active py-2.5 rounded-xl font-bold"
+            : "thai-choice-btn py-2.5 rounded-xl font-bold";
+        });
+        renderSetupPlayers();
+      }
+
+      function renderSetupPlayers() {
+        const container = el("playerConfigContainer");
+        if (!container) return;
+        container.innerHTML = "";
+        for (let i = 0; i < setupPlayerCount; i++) {
+          const p = setupPlayersData[i];
+          const card = document.createElement("div");
+          card.className = "p-3.5 rounded-2xl border border-[#e6ccb2] bg-[#fffaf3] flex flex-col gap-2.5";
+
+          const topRow = document.createElement("div");
+          topRow.className = "flex flex-wrap items-center gap-2";
+          const avatarDiv = document.createElement("div");
+          avatarDiv.className = "w-10 h-10 rounded-full flex items-center justify-center text-xl border-2 border-white shadow shrink-0";
+          avatarDiv.style.backgroundColor = p.color;
+          avatarDiv.textContent = p.emoji;
+          topRow.appendChild(avatarDiv);
+
+          const nameInput = document.createElement("input");
+          nameInput.type = "text";
+          nameInput.value = p.name;
+          nameInput.placeholder = "ชื่อผู้เล่น " + (i + 1);
+          nameInput.className = "flex-1 min-w-[120px] px-3 py-1.5 rounded-xl border border-[#ddb892] bg-white text-sm font-semibold";
+          nameInput.addEventListener("input", function() { setupPlayersData[i].name = nameInput.value; });
+          topRow.appendChild(nameInput);
+
+          if (teamMode) {
+            const teamInput = document.createElement("input");
+            teamInput.type = "text";
+            teamInput.value = p.team || DEFAULT_TEAMS[i];
+            teamInput.placeholder = "ชื่อทีม";
+            teamInput.className = "px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 text-xs font-semibold text-amber-950";
+            teamInput.addEventListener("input", function() { setupPlayersData[i].team = teamInput.value; });
+            topRow.appendChild(teamInput);
+          }
+
+          const bottomRow = document.createElement("div");
+          bottomRow.className = "flex flex-wrap items-center justify-between gap-2";
+
+          const emojiGroup = document.createElement("div");
+          emojiGroup.className = "flex flex-wrap gap-1";
+          AVATAR_CHOICES.forEach(function(em) {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.textContent = em;
+            b.className = "w-8 h-8 rounded-lg text-lg flex items-center justify-center border " + (p.emoji === em ? "border-[#b83b5e] bg-[#ffe8d6] scale-110" : "border-transparent bg-white hover:bg-[#fff3e6]");
+            b.addEventListener("click", function() { setupPlayersData[i].emoji = em; renderSetupPlayers(); });
+            emojiGroup.appendChild(b);
+          });
+
+          const colorGroup = document.createElement("div");
+          colorGroup.className = "flex items-center gap-1.5";
+          COLOR_CHOICES.forEach(function(c) {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.title = c.name;
+            b.style.backgroundColor = c.hex;
+            b.className = "w-6 h-6 rounded-full border-2 " + (p.color === c.hex ? "border-[#3d2c2e] scale-110 ring-2 ring-offset-1 ring-[#ddb892]" : "border-white");
+            b.addEventListener("click", function() { setupPlayersData[i].color = c.hex; renderSetupPlayers(); });
+            colorGroup.appendChild(b);
+          });
+
+          bottomRow.appendChild(emojiGroup);
+          bottomRow.appendChild(colorGroup);
+          card.appendChild(topRow);
+          card.appendChild(bottomRow);
+          container.appendChild(card);
+        }
+      }
+
+      function openSetupScreen() {
+        stopConfetti();
+        el("winnerModal").classList.add("hidden");
+        el("winnerModal").classList.remove("flex");
+        el("setupScreen").classList.remove("hidden");
+        el("setupScreen").classList.add("flex");
+        setPlayerCount(setupPlayerCount);
+      }
+
+      function startGame() {
+        initAudio();
+        players = setupPlayersData.slice(0, setupPlayerCount).map(function(p, idx) {
+          return {
+            id: idx,
+            name: (p.name || "").trim() || ("ผู้เล่น " + (idx + 1)),
+            emoji: p.emoji,
+            color: p.color,
+            team: teamMode ? ((p.team || "").trim() || DEFAULT_TEAMS[idx % DEFAULT_TEAMS.length]) : "",
+            position: 1,
+            items: { kuman: 0, horse: 0, sword: 0 },
+            correctCount: 0,
+            wrongCount: 0
+          };
+        });
+        currentPlayerIndex = 0;
+        isBusy = false;
+        horseBonusActive = false;
+        usedQuizIndices = [];
+
+        el("setupScreen").classList.add("hidden");
+        el("setupScreen").classList.remove("flex");
+        el("winnerModal").classList.add("hidden");
+        el("winnerModal").classList.remove("flex");
+        el("gameLog").innerHTML = "";
+
+        addLog("🎉 เริ่มเกมแล้ว! ใครจะพิชิตช่อง 50 เส้นชัยสีทองก่อนกันนะ", "warm");
+        buildBoard();
+        renderTokens();
+        updateUI();
+        showProclamation("🎮", "เริ่มการแข่งขัน!");
+      }
+
+      function renderTokens() {
+        const layer = el("tokensLayer");
+        if (!layer) return;
+        layer.innerHTML = "";
+        const cellGroups = {};
+        players.forEach(function(p) {
+          if (!cellGroups[p.position]) cellGroups[p.position] = [];
+          cellGroups[p.position].push(p.id);
+        });
+
+        players.forEach(function(p, idx) {
+          const token = document.createElement("div");
+          token.className = "player-token " + (idx === currentPlayerIndex ? "active-turn" : "");
+          token.style.backgroundColor = p.color;
+          token.textContent = p.emoji;
+          token.title = p.name + " (ช่อง " + p.position + ")";
+
+          const base = getCellCenterPercent(p.position);
+          const group = cellGroups[p.position];
+          const count = group.length;
+          const posInGroup = group.indexOf(p.id);
+
+          let dx = 0;
+          let dy = 0;
+          let scale = 1;
+
+          if (count === 2) {
+            scale = 0.78;
+            dx = (posInGroup === 0) ? -2.0 : 2.0;
+            dy = 0;
+          } else if (count === 3) {
+            scale = 0.68;
+            const tri = [
+              { dx: 0,    dy: -3.2 },
+              { dx: -2.1, dy: 2.8 },
+              { dx: 2.1,  dy: 2.8 }
+            ];
+            dx = tri[posInGroup].dx;
+            dy = tri[posInGroup].dy;
+          } else if (count >= 4) {
+            scale = 0.58;
+            const cols = 2;
+            const col = posInGroup % cols;
+            const row = Math.floor(posInGroup / cols);
+            const totalRows = Math.ceil(count / cols);
+            dx = (col === 0) ? -2.0 : 2.0;
+            dy = totalRows === 2
+              ? (row === 0 ? -3.2 : 3.2)
+              : (-4.2 + row * 4.2);
+          }
+
+          token.style.setProperty("--token-scale", String(scale));
+          token.style.left = (base.x + dx) + "%";
+          token.style.top  = (base.y + dy) + "%";
+          token.style.transform = "translate(-50%, -50%) scale(" + scale + ")";
+          layer.appendChild(token);
+        });
+      }
+
+      function updateUI() {
+        const cur = players[currentPlayerIndex];
+        if (!cur) return;
+        el("currentPlayerAvatar").textContent = cur.emoji;
+        el("currentPlayerAvatar").style.backgroundColor = cur.color;
+        el("currentPlayerName").textContent = cur.name + (cur.team ? " (" + cur.team + ")" : "");
+        el("currentPlayerPos").textContent = "ตำแหน่งปัจจุบัน: ช่อง " + cur.position + " / 50";
+        el("rollBtn").disabled = isBusy;
+        el("turnBadge").textContent = isBusy ? "กำลังดำเนินการ..." : "ถึงตาของคุณ!";
+
+        const itemsBar = el("currentPlayerItemsBar");
+        if (itemsBar) {
+          const invBadges = [];
+          if (cur.items.kuman > 0) invBadges.push('<span class="p-badge p-badge-kuman">👶 กุมารทอง ×' + cur.items.kuman + '</span>');
+          if (cur.items.horse > 0) invBadges.push('<span class="p-badge p-badge-horse">🐴 ม้าสีหมอก ×' + cur.items.horse + '</span>');
+          if (cur.items.sword > 0) invBadges.push('<span class="p-badge p-badge-sword">🗡️ ดาบฟ้าฟื้น ×' + cur.items.sword + '</span>');
+          if (horseBonusActive) invBadges.push('<span class="p-badge p-badge-status-boost">✨ ม้าสีหมอก +2 พร้อมใช้</span>');
+          itemsBar.innerHTML = invBadges.length > 0
+            ? invBadges.join("")
+            : '<span class="p-badge p-badge-empty">✨ ของวิเศษในมือ: ยังไม่มี</span>';
+        }
+
+        if (cur.items.horse > 0 && !isBusy && !horseBonusActive) el("useHorseBtn").classList.remove("hidden");
+        else el("useHorseBtn").classList.add("hidden");
+
+        el("playersStatusList").innerHTML = players.map(function(p, idx) {
+          const isCur = idx === currentPlayerIndex;
+          const pct = Math.round((p.position / 50) * 100);
+          const badges = [];
+
+          if (p.team) badges.push('<span class="p-badge p-badge-team">🛡️ ' + escapeHtml(p.team) + '</span>');
+          if (p.items.kuman > 0) badges.push('<span class="p-badge p-badge-kuman">👶 กุมารทอง ×' + p.items.kuman + '</span>');
+          if (p.items.horse > 0) badges.push('<span class="p-badge p-badge-horse">🐴 ม้าสีหมอก ×' + p.items.horse + '</span>');
+          if (p.items.sword > 0) badges.push('<span class="p-badge p-badge-sword">🛡️ กันงู ×' + p.items.sword + '</span>');
+          if (isCur && horseBonusActive) badges.push('<span class="p-badge p-badge-status-boost">✨ +2 แต้มตานี้</span>');
+          if (p.skipTurns && p.skipTurns > 0) badges.push('<span class="p-badge p-badge-status-skip">⏸️ หยุดเดิน ' + p.skipTurns + ' ตา</span>');
+
+          const badgeRowHtml = badges.length > 0
+            ? '<div class="flex flex-wrap gap-1 mt-1.5">' + badges.join("") + '</div>'
+            : '<div class="flex flex-wrap gap-1 mt-1.5"><span class="p-badge p-badge-empty">ไม่มีของวิเศษ</span></div>';
+
+          return (
+            '<div class="theme-subcard flex items-start gap-2.5 p-2.5 rounded-2xl border ' + (isCur ? "border-[#eab308] bg-[#fff0f3] ring-1 ring-[#eab308]" : "border-[#f0e4d7] bg-[#fffaf3]") + '">' +
+              '<div class="w-9 h-9 rounded-full flex items-center justify-center text-lg border-2 border-white shadow shrink-0 mt-0.5" style="background-color:' + p.color + ';">' + p.emoji + '</div>' +
+              '<div class="flex-1 min-w-0">' +
+                '<div class="flex items-center justify-between text-sm font-bold"><span class="truncate">' + escapeHtml(p.name) + (isCur ? " 👈" : "") + '</span><span class="text-[#b83b5e] shrink-0">ช่อง ' + p.position + '</span></div>' +
+                '<div class="w-full h-2 bg-[#efe0cf] rounded-full overflow-hidden mt-1"><div class="h-full rounded-full transition-all duration-300" style="width:' + pct + '%; background-color:' + p.color + ';"></div></div>' +
+                badgeRowHtml +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      function addLog(message, style) {
+        const log = el("gameLog");
+        if (!log) return;
+        const styles = {
+          warm:  "bg-[#fff8ee] text-[#5c3d2e] border-[#e6ccb2]",
+          green: "bg-[#d8f3dc] text-[#1b4332] border-[#95d5b2]",
+          red:   "bg-[#ffe5e5] text-[#9b2226] border-[#f4a2a2]",
+          blue:  "bg-[#e0f2fe] text-[#075985] border-[#7dd3fc]",
+          gold:  "bg-[#fef3c7] text-[#92400e] border-[#fcd34d]"
+        };
+        const item = document.createElement("div");
+        item.className = "px-3 py-2 rounded-xl border " + (styles[style] || styles.warm);
+        item.textContent = message;
+        log.prepend(item);
+      }
+
+      async function rollDice() {
+        if (isBusy || players.length === 0) return;
+        isBusy = true;
+        updateUI();
+
+        const cube = el("diceCube");
+        const shadow = el("diceShadow");
+        el("diceHint").textContent = "กำลังโยนลูกเต๋า...";
+        for (let i = 0; i < 5; i++) setTimeout(playDiceRollSFX, i * 120);
+
+        cube.classList.remove("tossing");
+        shadow.classList.remove("tossing");
+        void cube.offsetWidth;
+        cube.classList.add("tossing");
+        shadow.classList.add("tossing");
+
+        const roll = Math.floor(Math.random() * 6) + 1;
+        const target = DICE_ROTATIONS[roll];
+        await sleep(880);
+        cube.classList.remove("tossing");
+        shadow.classList.remove("tossing");
+        cube.style.transform = "rotateX(" + target.x + "deg) rotateY(" + target.y + "deg)";
+
+        const player = players[currentPlayerIndex];
+        const totalSteps = roll + (horseBonusActive ? 2 : 0);
+        if (horseBonusActive) {
+          addLog("🐴 " + player.name + " ใช้ม้าสีหมอก! ทอย " + roll + " + 2 = " + totalSteps + " แต้ม", "gold");
+          horseBonusActive = false;
+        } else {
+          addLog("🎲 " + player.emoji + " " + player.name + " โยนได้ " + roll + " แต้ม", "warm");
+        }
+        el("diceHint").textContent = player.name + " เดิน " + totalSteps + " ช่อง!";
+        await sleep(220);
+        await movePlayerSteps(player, totalSteps);
+      }
+
+      function activateHorsePowerUp() {
+        const player = players[currentPlayerIndex];
+        if (!player || player.items.horse <= 0 || isBusy || horseBonusActive) return;
+        player.items.horse--;
+        horseBonusActive = true;
+        playPowerUpSound();
+        showProclamation("🐴", "ควบม้าสีหมอกโผนทะยาน!");
+        addLog('🐴 ' + player.name + ' ใช้ "ม้าสีหมอก" (+2 แต้มเมื่อทอยเต๋า)!', "gold");
+        updateUI();
+      }
+
+      async function movePlayerSteps(player, steps) {
+        const targetPos = Math.min(50, player.position + steps);
+        const actualSteps = targetPos - player.position;
+        for (let i = 0; i < actualSteps; i++) {
+          player.position++;
+          playStepSound();
+          renderTokens();
+          await sleep(220);
+        }
+        updateUI();
+        if (player.position === 50) { handleWin(player); return; }
+        await checkSpecialCell(player);
+      }
+
+      async function checkSpecialCell(player) {
+        const pos = player.position;
+        if (LADDERS[pos]) showQuizModal("ladder", player, LADDERS[pos]);
+        else if (SNAKES[pos]) {
+          if (player.items.sword > 0) showSwordModal(player, SNAKES[pos]);
+          else showQuizModal("snake", player, SNAKES[pos]);
+        }
+        else if (SPECIAL_CELLS.includes(pos)) showQuizModal("special", player, null);
+        else if (POWERUP_CELLS.includes(pos)) grantRandomPowerUp(player);
+        else if (EVENT_CELLS.includes(pos)) triggerRandomEvent(player);
+        else endTurn();
+      }
+
+      function showSwordModal(player, dest) {
+        const modal = el("swordModal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        el("useSwordYesBtn").onclick = function() {
+          modal.classList.add("hidden"); modal.classList.remove("flex");
+          player.items.sword--;
+          playPowerUpSound();
+          showProclamation("🗡️", "ดาบฟ้าฟื้นต้านพิษงูไว้ได้!");
+          addLog('🗡️ ' + player.name + ' ใช้ "ดาบฟ้าฟื้น" กันงูสำเร็จ!', "blue");
+          updateUI();
+          endTurn();
+        };
+        el("useSwordNoBtn").onclick = function() {
+          modal.classList.add("hidden"); modal.classList.remove("flex");
+          showQuizModal("snake", player, dest);
+        };
+      }
+
+      function grantRandomPowerUp(player) {
+        const item = POWERUPS[Math.floor(Math.random() * POWERUPS.length)];
+        player.items[item.id]++;
+        playPowerUpSound();
+        showProclamation(item.icon, "ได้รับ " + item.name + "!");
+        addLog('🎁 ' + player.name + ' ได้รับ "' + item.icon + ' ' + item.name + '"!', "gold");
+        updateUI();
+        showEventPopup(item.icon, "ได้รับของวิเศษ: " + item.name + "!", item.desc, function() { endTurn(); });
+      }
+
+      function triggerRandomEvent(player) {
+        const ev = RANDOM_EVENTS[Math.floor(Math.random() * RANDOM_EVENTS.length)];
+        playRanatNote(ev.steps > 0 ? 659.25 : 293.66, 0.22, 0.075, false);
+        showProclamation(ev.icon, ev.steps > 0 ? "วาสนาหนุนส่ง เดินหน้าไว!" : "เคราะห์ซ้ำกรรมซัด ถอยร่นตั้งหลัก!");
+        addLog("⚡ " + ev.title + " " + player.name + " (" + (ev.steps > 0 ? "+" : "") + ev.steps + " ช่อง)", ev.steps > 0 ? "green" : "red");
+        showEventPopup(ev.icon, ev.title, ev.desc, async function() {
+          if (ev.steps > 0) await movePlayerSteps(player, ev.steps);
+          else {
+            const back = Math.abs(ev.steps);
+            for (let i = 0; i < back && player.position > 1; i++) {
+              player.position--;
+              playStepSound();
+              renderTokens();
+              await sleep(220);
+            }
+            updateUI();
+            endTurn();
+          }
+        });
+      }
+
+      function showEventPopup(icon, title, desc, onClose) {
+        const modal = el("eventModal");
+        el("eventModalIcon").textContent = icon;
+        el("eventModalTitle").textContent = title;
+        el("eventModalDesc").textContent = desc;
+        modal.classList.remove("hidden"); modal.classList.add("flex");
+        el("eventModalBtn").onclick = function() {
+          modal.classList.add("hidden"); modal.classList.remove("flex");
+          onClose();
+        };
+      }
+
+      function getRandomQuiz() {
+        if (usedQuizIndices.length >= QUIZ_BANK.length) usedQuizIndices = [];
+        let idx;
+        do { idx = Math.floor(Math.random() * QUIZ_BANK.length); } while (usedQuizIndices.includes(idx));
+        usedQuizIndices.push(idx);
+        return QUIZ_BANK[idx];
+      }
+
+      function showQuizModal(type, player, dest) {
+        if (quizAutoTimer) { clearTimeout(quizAutoTimer); quizAutoTimer = null; }
+        if (quizCountdownInterval) { clearInterval(quizCountdownInterval); quizCountdownInterval = null; }
+
+        const quiz = getRandomQuiz();
+        currentQuizCorrectIdx = quiz.answer;
+        const header = el("quizHeader");
+        el("quizFeedbackBox").classList.add("hidden");
+
+        if (type === "ladder") {
+          header.className = "flex items-center gap-3 p-3.5 rounded-2xl mb-4 bg-emerald-50 border border-emerald-200";
+          el("quizIcon").textContent = "🪜";
+          el("quizEventTitle").textContent = "เจอบันไดเรือนไทย! (ช่อง " + player.position + ")";
+          el("quizEventRule").textContent = "ตอบถูก: ปีนขึ้นช่อง " + dest + " • ตอบผิด: อยู่ที่เดิม";
+        } else if (type === "snake") {
+          header.className = "flex items-center gap-3 p-3.5 rounded-2xl mb-4 bg-rose-50 border border-rose-200";
+          el("quizIcon").textContent = "🐍";
+          el("quizEventTitle").textContent = "เหยียบหัวพญานาค/งูจงอาง! (ช่อง " + player.position + ")";
+          el("quizEventRule").textContent = "ตอบถูก: กันงูได้ • ตอบผิด: ไหลลงช่อง " + dest;
+        } else {
+          header.className = "flex items-center gap-3 p-3.5 rounded-2xl mb-4 bg-sky-50 border border-sky-200";
+          el("quizIcon").textContent = "❓";
+          el("quizEventTitle").textContent = "ช่องคำถามพิเศษ!";
+          el("quizEventRule").textContent = "ตอบถูก: เดินหน้า +2 ช่อง • ตอบผิด: ถอยหลัง 1 ช่อง";
+        }
+
+        if (player.items.kuman > 0) el("kumanHelperBox").classList.remove("hidden");
+        else el("kumanHelperBox").classList.add("hidden");
+
+        el("quizQuestionText").textContent = quiz.q;
+        const optionsBox = el("quizOptions");
+        optionsBox.innerHTML = "";
+        quiz.options.forEach(function(optText, optIdx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-opt-btn w-full text-left px-4 py-3 rounded-2xl border-2 border-[#e6ccb2] bg-[#fffaf3] hover:border-[#b83b5e] hover:bg-[#fff0f3] font-medium text-[#3d2c2e] transition";
+          btn.textContent = optText;
+          btn.addEventListener("click", function() { handleQuizAnswer(optIdx, quiz, type, player, dest, btn); });
+          optionsBox.appendChild(btn);
+        });
+
+        el("quizModal").classList.remove("hidden");
+        el("quizModal").classList.add("flex");
+      }
+
+      function useKumanHint() {
+        const player = players[currentPlayerIndex];
+        if (!player || player.items.kuman <= 0) return;
+        player.items.kuman--;
+        playPowerUpSound();
+        el("kumanHelperBox").classList.add("hidden");
+        const allBtns = Array.from(document.querySelectorAll(".quiz-opt-btn"));
+        const wrongIndices = allBtns.map(function(_, i) { return i; }).filter(function(i) { return i !== currentQuizCorrectIdx; });
+        wrongIndices.sort(function() { return Math.random() - 0.5; });
+        wrongIndices.slice(0, 2).forEach(function(i) {
+          allBtns[i].disabled = true;
+          allBtns[i].classList.add("opacity-35", "line-through", "cursor-not-allowed");
+        });
+        addLog('👶 ' + player.name + ' ใช้ "กุมารทอง" ตัดตัวเลือกผิด 2 ข้อ!', "gold");
+        updateUI();
+      }
+
+      function handleQuizAnswer(selectedIdx, quiz, type, player, dest, clickedBtn) {
+        const allBtns = document.querySelectorAll(".quiz-opt-btn");
+        allBtns.forEach(function(b) { b.disabled = true; });
+        el("kumanHelperBox").classList.add("hidden");
+
+        const isCorrect = selectedIdx === quiz.answer;
+        const feedback = el("quizFeedback");
+        if (isCorrect) {
+          player.correctCount++;
+          playCorrectSound();
+          clickedBtn.className = "w-full text-left px-4 py-3 rounded-2xl border-2 border-[#2d6a4f] bg-[#d8f3dc] font-bold text-[#1b4332]";
+          feedback.className = "p-3 rounded-2xl text-sm font-bold text-center bg-[#d8f3dc] text-[#1b4332] border border-[#95d5b2]";
+          feedback.textContent = "✅ ตอบถูกต้อง! เก่งมากเลย!";
+        } else {
+          player.wrongCount++;
+          playWrongSound();
+          clickedBtn.className = "w-full text-left px-4 py-3 rounded-2xl border-2 border-[#d62828] bg-[#ffe5e5] font-bold text-[#9b2226]";
+          if (allBtns[quiz.answer]) {
+            allBtns[quiz.answer].className = "w-full text-left px-4 py-3 rounded-2xl border-2 border-[#2d6a4f] bg-[#eefbf2] font-bold text-[#1b4332]";
+          }
+          feedback.className = "p-3 rounded-2xl text-sm font-bold text-center bg-[#ffe5e5] text-[#9b2226] border border-[#f4a2a2]";
+          feedback.textContent = "❌ เสียใจด้วย ตอบยังไม่ถูก!";
+        }
+
+        if (quiz.fact) {
+          el("quizFactText").textContent = quiz.fact;
+          el("quizFactBox").classList.remove("hidden");
+        } else {
+          el("quizFactBox").classList.add("hidden");
+        }
+        el("quizFeedbackBox").classList.remove("hidden");
+
+        const continueBtn = el("quizContinueBtn");
+        let done = false;
+        const proceed = async function() {
+          if (done) return;
+          done = true;
+          if (quizAutoTimer) { clearTimeout(quizAutoTimer); quizAutoTimer = null; }
+          if (quizCountdownInterval) { clearInterval(quizCountdownInterval); quizCountdownInterval = null; }
+          el("quizModal").classList.add("hidden");
+          el("quizModal").classList.remove("flex");
+
+          if (type === "ladder") {
+            if (isCorrect) {
+              playLadderClimbSFX();
+              showProclamation("🪜", "บุญญาธิการหนุนนำ ก้าวขึ้นสู่ที่สูง!");
+              addLog("🪜 " + player.name + " ตอบถูก ปีนบันได " + player.position + " → " + dest, "green");
+              player.position = dest;
+              renderTokens();
+              await sleep(380);
+            } else {
+              addLog("😅 " + player.name + " ตอบผิด พลาดโอกาสปีนบันได", "warm");
+            }
+          } else if (type === "snake") {
+            if (isCorrect) {
+              showProclamation("🛡️", "ปัญญาเฉียบแหลม แคล้วคลาดจากอสรพิษ!");
+              addLog("🛡️ " + player.name + " ตอบถูก กันงูกัดได้!", "green");
+            } else {
+              playSnakeBiteSFX();
+              triggerBoardShake();
+              showProclamation("🐍", "อสรพิษฉกกัดร่วงหล่น!");
+              addLog("🐍 " + player.name + " ตอบผิด โดนงูกัดลงช่อง " + dest, "red");
+              player.position = dest;
+              renderTokens();
+              await sleep(420);
+            }
+          } else {
+            if (isCorrect) {
+              addLog("🌟 " + player.name + " ตอบถูก! เดินหน้า +2 ช่อง", "green");
+              await movePlayerSteps(player, 2);
+              return;
+            } else {
+              player.position = Math.max(1, player.position - 1);
+              addLog("↩️ " + player.name + " ตอบผิด ถอยหลังไปช่อง " + player.position, "red");
+              renderTokens();
+              await sleep(320);
+            }
+          }
+          updateUI();
+          if (player.position === 50) { handleWin(player); return; }
+          endTurn();
+        };
+
+        let countdown = 3;
+        continueBtn.textContent = "ไปต่ออัตโนมัติใน " + countdown + "... (กดเพื่อไปทันที)";
+        quizCountdownInterval = setInterval(function() {
+          countdown--;
+          if (countdown > 0) continueBtn.textContent = "ไปต่ออัตโนมัติใน " + countdown + "... (กดเพื่อไปทันที)";
+        }, 833);
+        quizAutoTimer = setTimeout(proceed, 2500);
+        continueBtn.onclick = proceed;
+      }
+
+      function endTurn() {
+        currentPlayerIndex = (currentPlayerIndex + 1) % players.length;
+        isBusy = false;
+        renderTokens();
+        updateUI();
+        el("diceHint").textContent = "กดปุ่มหรือ Spacebar";
+      }
+
+      function handleWin(winner) {
+        isBusy = true;
+        updateUI();
+        playWinFanfareSFX();
+        showProclamation("👑", winner.name + " พิชิตชัยชนะแล้ว!");
+        el("winnerAvatar").textContent = winner.emoji;
+        el("winnerAvatar").style.backgroundColor = winner.color;
+        el("winnerName").textContent = winner.name + (winner.team ? " (" + winner.team + ")" : "");
+        const medal = ["🥇", "🥈", "🥉", "4️⃣"];
+
+        const teamSec = el("teamLeaderboardSection");
+        if (teamMode) {
+          const map = {};
+          players.forEach(function(p) {
+            const k = p.team || "ไม่ระบุทีม";
+            if (!map[k]) map[k] = { name: k, totalPos: 0, correct: 0, wrong: 0 };
+            map[k].totalPos += p.position;
+            map[k].correct += p.correctCount;
+            map[k].wrong += p.wrongCount;
+          });
+          const rankedT = Object.values(map).sort(function(a, b) { return b.totalPos - a.totalPos || b.correct - a.correct; });
+          el("teamLeaderboardBody").innerHTML = rankedT.map(function(t, i) {
+            return '<tr class="' + (i === 0 ? "bg-amber-50 font-bold" : "") + '"><td class="py-2 px-3 text-center">' + (medal[i] || (i + 1)) + '</td><td class="py-2 px-3 font-bold text-[#7c1d30]">🛡️ ' + escapeHtml(t.name) + '</td><td class="py-2 px-2 text-center font-bold">' + t.totalPos + '</td><td class="py-2 px-2 text-center text-emerald-700 font-bold">' + t.correct + '</td><td class="py-2 px-2 text-center text-rose-700 font-bold">' + t.wrong + '</td></tr>';
+          }).join("");
+          teamSec.classList.remove("hidden");
+        } else {
+          teamSec.classList.add("hidden");
+        }
+
+        const ranked = players.slice().sort(function(a, b) { return b.position - a.position || b.correctCount - a.correctCount; });
+        el("leaderboardBody").innerHTML = ranked.map(function(p, i) {
+          const title = (i === 0 && p.correctCount >= 2) ? "จอมปราชญ์วรรณคดี" : (i === 0 ? "เจ้าพ่อดวงดี" : (p.correctCount >= p.wrongCount && p.correctCount > 0 ? "ขุนพลผู้กล้า" : "นักเดินทางผู้มุ่งมั่น"));
+          return '<tr class="' + (i === 0 ? "bg-amber-50/80 font-bold" : "") + '"><td class="py-2 px-2.5 text-center">' + (medal[i] || (i + 1)) + '</td><td class="py-2 px-2.5">' + escapeHtml(p.name) + '</td><td class="py-2 px-2 text-center font-bold text-[#b83b5e]">' + p.position + '</td><td class="py-2 px-2 text-center text-emerald-700 font-bold">' + p.correctCount + '</td><td class="py-2 px-2 text-center text-rose-700 font-bold">' + p.wrongCount + '</td><td class="py-2 px-2.5 text-xs text-[#7f5539] font-semibold">' + title + '</td></tr>';
+        }).join("");
+
+        el("winnerModal").classList.remove("hidden");
+        el("winnerModal").classList.add("flex");
+        startConfetti();
+      }
+
+      function openQuizManager() {
+        resetQuizForm();
+        renderQuizManagerList();
+        el("quizManagerModal").classList.remove("hidden");
+        el("quizManagerModal").classList.add("flex");
+      }
+      function closeQuizManager() {
+        el("quizManagerModal").classList.add("hidden");
+        el("quizManagerModal").classList.remove("flex");
+      }
+      function resetQuizForm() {
+        el("qmEditIndex").value = "-1";
+        el("qmFormTitle").textContent = "➕ เพิ่มคำถามใหม่";
+        el("qmQuestion").value = "";
+        el("qmOpt0").value = ""; el("qmOpt1").value = ""; el("qmOpt2").value = ""; el("qmOpt3").value = "";
+        el("qmFact").value = "";
+        el("qmAnswer").value = "0";
+        el("qmCancelEditBtn").classList.add("hidden");
+      }
+      function renderQuizManagerList() {
+        el("qmCount").textContent = String(QUIZ_BANK.length);
+        const list = el("qmList");
+        list.innerHTML = "";
+        const labels = ["ก", "ข", "ค", "ง"];
+        QUIZ_BANK.forEach(function(item, idx) {
+          const row = document.createElement("div");
+          row.className = "p-3 rounded-2xl border border-[#e6ccb2] bg-white flex items-start justify-between gap-3";
+          const info = document.createElement("div");
+          info.className = "min-w-0 flex-1";
+          info.innerHTML = '<div class="font-bold text-sm">' + (idx + 1) + '. ' + escapeHtml(item.q) + '</div><div class="text-xs text-[#7f5539]">เฉลย: <span class="font-bold text-emerald-700">' + labels[item.answer] + '. ' + escapeHtml(item.options[item.answer] || "") + '</span></div>';
+          const btns = document.createElement("div");
+          btns.className = "flex gap-1.5 shrink-0";
+          const eb = document.createElement("button");
+          eb.type = "button"; eb.textContent = "แก้ไข";
+          eb.className = "px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-bold";
+          eb.addEventListener("click", function() {
+            el("qmEditIndex").value = String(idx);
+            el("qmFormTitle").textContent = "✏️ แก้ไขคำถามข้อที่ " + (idx + 1);
+            el("qmQuestion").value = item.q;
+            el("qmOpt0").value = item.options[0] || ""; el("qmOpt1").value = item.options[1] || "";
+            el("qmOpt2").value = item.options[2] || ""; el("qmOpt3").value = item.options[3] || "";
+            el("qmFact").value = item.fact || "";
+            el("qmAnswer").value = String(item.answer);
+            el("qmCancelEditBtn").classList.remove("hidden");
+          });
+          const db = document.createElement("button");
+          db.type = "button"; db.textContent = "ลบ";
+          db.className = "px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-bold";
+          db.addEventListener("click", function() {
+            if (QUIZ_BANK.length <= 1) { showProclamation("⚠️", "ต้องมีคำถามอย่างน้อย 1 ข้อ"); return; }
+            QUIZ_BANK.splice(idx, 1); persistQuizBank(); usedQuizIndices = []; renderQuizManagerList();
+          });
+          btns.appendChild(eb); btns.appendChild(db);
+          row.appendChild(info); row.appendChild(btns);
+          list.appendChild(row);
+        });
+      }
+
+      function startConfetti() {
+        const canvas = el("confettiCanvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const colors = ["#b83b5e", "#f08a5d", "#f9ed69", "#2d6a4f", "#2563eb", "#7c3aed"];
+        const pieces = Array.from({ length: 120 }, function() {
+          return {
+            x: Math.random() * canvas.width,
+            y: Math.random() * -canvas.height,
+            w: 6 + Math.random() * 8,
+            h: 4 + Math.random() * 6,
+            vy: 2.5 + Math.random() * 4.5,
+            vx: -1.5 + Math.random() * 3,
+            rot: Math.random() * 360,
+            vr: -6 + Math.random() * 12,
+            color: colors[Math.floor(Math.random() * colors.length)]
+          };
+        });
+        function frame() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          pieces.forEach(function(p) {
+            p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+            if (p.y > canvas.height + 20) { p.y = -15; p.x = Math.random() * canvas.width; }
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot * Math.PI / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          });
+          confettiAnim = requestAnimationFrame(frame);
+        }
+        stopConfetti();
+        frame();
+      }
+      function stopConfetti() {
+        if (confettiAnim) { cancelAnimationFrame(confettiAnim); confettiAnim = null; }
+        const canvas = el("confettiCanvas");
+        if (canvas) canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
+      }
+
+      function onClick(id, handler) {
+        const node = el(id);
+        if (node) node.addEventListener("click", handler);
+      }
+
+      function bindEvents() {
+        onClick("themeToggleBtn", function() {
+          isDarkTheme = !isDarkTheme;
+          document.body.classList.toggle("dark-royal", isDarkTheme);
+          el("themeIcon").textContent = isDarkTheme ? "☀️" : "🌙";
+          el("themeLabel").textContent = isDarkTheme ? "โหมดกลางวัน" : "โหมดกลางคืน";
+        });
+
+        onClick("fullscreenBtn", function() {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(function() {});
+          } else {
+            document.exitFullscreen().catch(function() {});
+          }
+        });
+
+        onClick("soundToggleBtn", function() {
+          soundEnabled = !soundEnabled;
+          el("soundIcon").textContent = soundEnabled ? "🔊" : "🔇";
+        });
+
+        onClick("bgmToggleBtn", toggleBGM);
+
+        onClick("openRulesBtn", function() {
+          el("rulesModal").classList.remove("hidden"); el("rulesModal").classList.add("flex");
+        });
+        onClick("closeRulesBtn", function() {
+          el("rulesModal").classList.add("hidden"); el("rulesModal").classList.remove("flex");
+        });
+
+        onClick("openQuizMgrBtn", openQuizManager);
+        onClick("setupQuizMgrBtn", openQuizManager);
+        onClick("closeQuizMgrBtn", closeQuizManager);
+        onClick("qmCancelEditBtn", resetQuizForm);
+
+        onClick("qmSaveBtn", function() {
+          const q = el("qmQuestion").value.trim();
+          const opts = [el("qmOpt0").value.trim(), el("qmOpt1").value.trim(), el("qmOpt2").value.trim(), el("qmOpt3").value.trim()];
+          const fact = el("qmFact").value.trim();
+          const answer = Number(el("qmAnswer").value) || 0;
+          if (!q || opts.some(function(o) { return !o; })) {
+            showProclamation("⚠️", "กรุณากรอกโจทย์และตัวเลือกให้ครบทั้ง 4 ข้อ");
+            return;
+          }
+          const editIdx = Number(el("qmEditIndex").value);
+          const item = { q: q, options: opts, answer: answer, fact: fact };
+          if (editIdx >= 0 && editIdx < QUIZ_BANK.length) QUIZ_BANK[editIdx] = item;
+          else QUIZ_BANK.push(item);
+          persistQuizBank(); usedQuizIndices = []; resetQuizForm(); renderQuizManagerList();
+          showProclamation("💾", "บันทึกคำถามเรียบร้อยแล้ว");
+        });
+
+        onClick("exportJsonBtn", function() {
+          const blob = new Blob([JSON.stringify(QUIZ_BANK, null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url; a.download = "khunchang-quiz-bank.json"; a.click();
+          URL.revokeObjectURL(url);
+        });
+
+        const importInput = el("importJsonInput");
+        if (importInput) {
+          importInput.addEventListener("change", function(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function() {
+              try {
+                const parsed = JSON.parse(String(reader.result));
+                if (Array.isArray(parsed) && parsed.length > 0 && parsed[0].q && Array.isArray(parsed[0].options)) {
+                  QUIZ_BANK = parsed; persistQuizBank(); usedQuizIndices = []; renderQuizManagerList();
+                  showProclamation("📥", "นำเข้าคำถามสำเร็จ " + QUIZ_BANK.length + " ข้อ");
+                } else {
+                  showProclamation("⚠️", "รูปแบบไฟล์ JSON ไม่ถูกต้อง");
+                }
+              } catch (err) {
+                showProclamation("⚠️", "ไม่สามารถอ่านไฟล์ JSON ได้");
+              }
+            };
+            reader.readAsText(file);
+            e.target.value = "";
+          });
+        }
+
+        onClick("resetQuizBankBtn", function() {
+          QUIZ_BANK = DEFAULT_QUIZ_BANK.map(function(i) {
+            return { q: i.q, options: i.options.slice(), answer: i.answer, fact: i.fact || "" };
+          });
+          persistQuizBank(); usedQuizIndices = []; renderQuizManagerList();
+          showProclamation("🔄", "คืนค่าคำถามเริ่มต้น 6 ข้อแล้ว");
+        });
+
+        onClick("modeSoloBtn", function() { setTeamMode(false); });
+        onClick("modeTeamBtn", function() { setTeamMode(true); });
+        onClick("countBtn2", function() { setPlayerCount(2); });
+        onClick("countBtn3", function() { setPlayerCount(3); });
+        onClick("countBtn4", function() { setPlayerCount(4); });
+
+        onClick("startGameBtn", startGame);
+        onClick("restartSetupBtn", openSetupScreen);
+        onClick("playAgainBtn", startGame);
+        onClick("changePlayersBtn", openSetupScreen);
+
+        onClick("rollBtn", rollDice);
+        onClick("useHorseBtn", activateHorsePowerUp);
+        onClick("useKumanBtn", useKumanHint);
+
+        onClick("closeCharBioBtn", closeCharBio);
+        onClick("charBioOkBtn", closeCharBio);
+
+        const uploadInput = el("charBioUploadInput");
+        if (uploadInput) {
+          uploadInput.addEventListener("change", function(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file || !currentBioCharKey) return;
+            const reader = new FileReader();
+            reader.onload = function() {
+              try {
+                localStorage.setItem(getCharStorageKey(currentBioCharKey), String(reader.result));
+                const svgBox = el("charBioSvgBox");
+                if (svgBox) {
+                  svgBox.innerHTML = "";
+                  appendCharVisual(svgBox, currentBioCharKey, true);
+                }
+                el("charBioResetImgBtn").classList.remove("hidden");
+                buildBoard();
+                showProclamation("📷", "อัปโหลดรูปตัวละครเรียบร้อย!");
+              } catch (err) {
+                showProclamation("⚠️", "รูปภาพมีขนาดใหญ่เกินไป");
+              }
+            };
+            reader.readAsDataURL(file);
+            e.target.value = "";
+          });
+        }
+
+        onClick("charBioResetImgBtn", function() {
+          if (!currentBioCharKey) return;
+          try { localStorage.removeItem(getCharStorageKey(currentBioCharKey)); } catch (e) {}
+          const svgBox = el("charBioSvgBox");
+          if (svgBox) {
+            svgBox.innerHTML = "";
+            appendCharVisual(svgBox, currentBioCharKey, true);
+          }
+          el("charBioResetImgBtn").classList.add("hidden");
+          buildBoard();
+          showProclamation("🗑️", "คืนค่ารูปเริ่มต้นแล้ว");
+        });
+
+        document.addEventListener("keydown", function(e) {
+          if (e.code === "Space") {
+            const targetTag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+            if (targetTag === "input" || targetTag === "textarea" || targetTag === "select") return;
+            const setupOpen = !el("setupScreen").classList.contains("hidden");
+            const quizOpen = !el("quizModal").classList.contains("hidden");
+            const qmOpen = !el("quizManagerModal").classList.contains("hidden");
+            const rulesOpen = !el("rulesModal").classList.contains("hidden");
+            const winOpen = !el("winnerModal").classList.contains("hidden");
+            const swordOpen = !el("swordModal").classList.contains("hidden");
+            const eventOpen = !el("eventModal").classList.contains("hidden");
+            const bioOpen = !el("charBioModal").classList.contains("hidden");
+            if (!setupOpen && !quizOpen && !qmOpen && !rulesOpen && !winOpen && !swordOpen && !eventOpen && !bioOpen) {
+              e.preventDefault();
+              rollDice();
+            }
+          }
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", function() {
+        buildBoard();
+        setPlayerCount(setupPlayerCount);
+        bindEvents();
+      });
+    })();
+  </script>
+</body>
+</html>
